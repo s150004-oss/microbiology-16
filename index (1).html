@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fungi Study Site · Chapter 16</title>
+<meta name="description" content="Interactive study website for Chapter 16: Fungi">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 17a13 12 0 0 1 26 0z' fill='%232f5fd0'/%3E%3Crect x='12' y='17' width='8' height='12' rx='3' fill='%23b57614'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2433;--ink2:#576075;--line:#e3e6ee;--line2:#b9c0d0;--brand:#2f5fd0;--brandf:#eaf0fd;--ok:#13794a;--okf:#e4f5ec;--bad:#b3261e;--badf:#fcebea;--warn:#8a5a00;--warnf:#fff4d6;
+--c1:#3c68c9;--f1:#e8eefc;--c2:#2d8a63;--f2:#e3f4ec;--c3:#b57614;--f3:#fdf1d9;--c4:#7a57b8;--f4:#f1eafb;--c5:#c04e57;--f5:#fcebed;--shadow:0 1px 3px rgba(20,30,60,.07),0 6px 20px rgba(20,30,60,.05)}
+html[data-theme=dark]{--bg:#11141b;--card:#191e28;--ink:#e6e9f2;--ink2:#a4adc2;--line:#2a3140;--line2:#475068;--brand:#86a8ff;--brandf:#222d4a;--ok:#6fdca4;--okf:#14352a;--bad:#ff9b94;--badf:#3d1d1f;--warn:#f2c96b;--warnf:#3a2f12;
+--c1:#7f9fee;--f1:#212c48;--c2:#62c79c;--f2:#16362c;--c3:#e0a94f;--f3:#3a2d16;--c4:#b196ea;--f4:#2d2543;--c5:#ee8b92;--f5:#3d2228;--shadow:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:var(--fs,16px)}
+a{color:var(--brand)}h1,h2,h3{line-height:1.3;margin:.2em 0 .6em}h1{font-size:1.7em}h2{font-size:1.3em}h3{font-size:1.12em;margin-top:1.5em}
+button,input,select{font:inherit;color:inherit}
+button,.btn{background:var(--card);border:1px solid var(--line2);border-radius:9px;padding:.45em .9em;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.4em;color:var(--ink);transition:.18s}
+button:hover:not(:disabled),.btn:hover{border-color:var(--brand);background:var(--brandf)}button:disabled{opacity:.45;cursor:default}
+.primary{background:var(--brand);border-color:var(--brand);color:var(--card);font-weight:600}.primary:hover:not(:disabled){background:var(--brand);filter:brightness(1.08)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+input,select{background:var(--card);border:1px solid var(--line2);border-radius:9px;padding:.45em .7em;max-width:100%}
+svg.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#top{position:sticky;top:0;z-index:20;display:flex;gap:.6em;align-items:center;padding:.55em 1em;background:var(--card);border-bottom:1px solid var(--line)}
+#top .brand{font-weight:700;text-decoration:none;color:var(--ink);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top form{display:flex;gap:.3em;min-width:0}#top input{width:200px;min-width:0}
+#readbar{position:fixed;top:0;left:0;height:3px;background:var(--brand);width:0;z-index:30}
+#wrap{display:flex;align-items:flex-start}
+#side{width:270px;flex:none;position:sticky;top:57px;height:calc(100vh - 57px);overflow:auto;padding:1em .7em;border-right:1px solid var(--line);font-size:.9em}
+#side a{display:flex;gap:.5em;align-items:center;padding:.35em .6em;border-radius:8px;color:var(--ink);text-decoration:none;line-height:1.35}
+#side a:hover{background:var(--brandf)}#side a.on{background:var(--brandf);color:var(--brand);font-weight:600}
+#side .h{font-size:.75em;text-transform:uppercase;letter-spacing:.07em;color:var(--ink2);margin:1.1em .7em .3em}
+#side .tick{width:1em;color:var(--ok);flex:none}
+main{flex:1;min-width:0;max-width:960px;margin:0 auto;padding:1.4em 1.2em 5em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1em 1.3em;margin-bottom:1em;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.9em;margin-bottom:1em}.grid .card{margin:0}
+.stat b{display:block;font-size:1.9em;line-height:1.2}.stat span{color:var(--ink2);font-size:.88em}
+.bar{height:9px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--brand);transition:width .4s}
+.row{display:flex;flex-wrap:wrap;gap:.5em;align-items:center}.sp{justify-content:space-between}.muted{color:var(--ink2)}.small{font-size:.88em}
+.pill{display:inline-block;border-radius:99px;padding:.05em .7em;font-size:.76em;font-weight:600;background:var(--brandf);color:var(--brand)}
+/* lesson */
+.lesson .block{position:relative;scroll-margin-top:80px;border-radius:8px}
+.lesson .block>.bm{position:absolute;right:0;top:.1em;padding:.15em .35em;border:0;background:var(--card);opacity:.35}
+.lesson .block:hover>.bm,.lesson .bm:focus,.lesson .bm.on{opacity:1}.bm.on{color:var(--c3)}.bm.on svg{fill:currentColor}
+.lesson p.src,.lesson ul.points{padding-right:2.2em}
+.flash-hit{animation:hit 2.4s}@keyframes hit{0%,50%{background:var(--warnf);box-shadow:0 0 0 6px var(--warnf)}}
+b{color:var(--c1)}th b,button b,.stat b{color:inherit}
+.def,.fact,.figtext{border:1px solid var(--line);border-left:5px solid var(--c1);border-radius:10px;padding:.7em 1em;margin:1em 0;background:var(--f1)}
+.def p,.fact p,.figtext p{margin:.2em 0}.def-term{font-weight:700}
+.fact{border-left-color:var(--c3);background:var(--f3)}.figtext{border-left-color:var(--c4);background:var(--f4)}
+.tag{font-size:.72em;text-transform:uppercase;letter-spacing:.07em;font-weight:700;color:var(--ink2)}
+.note{font-size:.86em;background:var(--warnf);color:var(--warn);border-radius:8px;padding:.5em .8em}
+details{border:1px solid var(--line);border-radius:10px;padding:.5em 1em;margin:1em 0}summary{cursor:pointer;font-weight:600}
+figure{margin:1.3em 0;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8em;overflow-x:auto}
+figure img{max-width:100%;max-height:420px;border-radius:8px;display:block;margin:auto}
+figure>svg{width:100%;height:auto;display:block;margin:auto;min-width:520px}
+figcaption{font-size:.85em;color:var(--ink2);margin-top:.5em;position:sticky;left:0}
+.imgfail{border:2px dashed var(--line2);border-radius:10px;padding:1.4em;color:var(--ink2)}
+svg text{fill:var(--ink);font-size:14px;font-family:inherit}svg text.bold{font-weight:700}svg text.small{font-size:12.5px}
+.tablewrap{overflow-x:auto;margin:1.2em 0}table{border-collapse:collapse;width:100%;font-size:.92em;background:var(--card)}
+caption{text-align:left;font-weight:700;padding:.3em 0}th,td{border:1px solid var(--line);padding:.5em .7em;text-align:left;vertical-align:top;min-width:110px}thead th{background:var(--brandf)}
+ul.points li{margin:.25em 0}
+/* quiz */
+.opt{display:flex;width:100%;text-align:left;margin:.45em 0;padding:.65em .9em;justify-content:flex-start}
+.opt.sel{border-color:var(--brand);background:var(--brandf);box-shadow:0 0 0 1px var(--brand)}
+.opt.right{border-color:var(--ok)!important;background:var(--okf)!important}.opt.wrong{border-color:var(--bad)!important;background:var(--badf)!important}
+.fb{border-radius:12px;padding:1em;margin-top:1em;border:1px solid}.fb.ok{background:var(--okf);border-color:var(--ok)}.fb.no{background:var(--badf);border-color:var(--bad)}
+blockquote{margin:.5em 0;padding:.4em .9em;border-left:4px solid var(--line2);background:var(--card);border-radius:0 8px 8px 0;font-size:.93em}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:.6em;align-items:center;margin:.5em 0}
+.ord{display:flex;gap:.5em;align-items:center;border:1px solid var(--line2);border-radius:9px;padding:.4em .6em;margin:.4em 0}.ord span{flex:1}
+.navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:.4em}
+.navgrid button{justify-content:center;padding:.35em 0;position:relative}
+.navgrid .ans{background:var(--brand);color:var(--card);border-color:var(--brand)}.navgrid .cur{outline:3px solid var(--ink)}
+.navgrid .mark::after{content:"★";position:absolute;top:-8px;right:-3px;color:var(--c3);font-size:15px}
+.timer{font:700 1.5em ui-monospace,monospace}.timer.low{color:var(--bad)}
+.flip{perspective:1200px;cursor:pointer;display:block;width:100%;border:0;background:none;padding:0}.flip:hover{background:none!important}
+.flip .in{display:grid;transform-style:preserve-3d;transition:transform .5s}.flip.turn .in{transform:rotateY(180deg)}
+.face{grid-area:1/1;min-height:260px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.7em;text-align:center;background:var(--card);border:2px solid var(--line2);border-radius:18px;padding:1.5em;font-size:1.15em}
+.face.back{transform:rotateY(180deg);background:var(--brandf)}
+mark{background:var(--warnf);color:inherit;border-bottom:2px solid var(--c3)}
+dialog{border:1px solid var(--line2);border-radius:14px;background:var(--card);color:var(--ink);max-width:440px;padding:1.3em}dialog::backdrop{background:rgba(0,0,0,.5)}
+#toTop{position:fixed;right:18px;bottom:18px;display:none;z-index:15;box-shadow:var(--shadow)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.5em 1.1em;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;z-index:40;font-size:.9em}#toast.show{opacity:1}
+#menuBtn{display:none}
+body.focus #side{display:none}body.focus main{max-width:780px}
+pre{white-space:pre-wrap;word-break:break-word;font-size:.82em;max-height:420px;overflow:auto;background:var(--bg);padding:1em;border-radius:10px}
+@media(max-width:880px){#menuBtn{display:inline-flex}#side{position:fixed;left:0;top:57px;z-index:25;background:var(--card);transform:translateX(-105%);transition:.25s;box-shadow:var(--shadow)}body.menu #side{transform:none}body.focus.menu #side{display:block}#top .lbl{display:none}#top input{width:100%}#top form{flex:1}#top .brand{max-width:30vw}main{padding:1em .8em 5em}.pair{grid-template-columns:1fr;gap:.2em}}
+@media(max-width:480px){#top .brand{display:none}#top{gap:.35em;padding:.5em}#top button{padding:.4em .5em}}
+@media print{#top,#side,#toTop,#readbar,#toast,.noprint,.bm,dialog{display:none!important}body{background:#fff;font-size:11pt}html{--ink:#000;--card:#fff}main{max-width:none;padding:0}.card{box-shadow:none;border:0;padding:0}figure,.def,.fact,table{break-inside:avoid}figure>svg{min-width:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="readbar"></div>
+<header id="top">
+<button id="menuBtn" aria-label="Open navigation" aria-expanded="false"></button>
+<a class="brand" href="#/home">Chapter 16 · Fungi</a>
+<form id="search" role="search"><input id="q" type="search" placeholder="Search…" aria-label="Search the study material"><button id="goSearch" aria-label="Search"></button></form>
+<button id="fontBtn" title="Change text size" aria-label="Change text size">Aa</button>
+<button id="focusBtn" title="Focus mode"></button>
+<button id="theme" title="Dark mode"></button>
+</header>
+<div id="wrap"><nav id="side" aria-label="Course navigation"></nav><main id="main"><noscript>Please enable JavaScript to use this study site.</noscript></main></div>
+<button id="toTop" aria-label="Back to top"></button>
+<div id="toast" role="status"></div>
+<dialog id="dlg"></dialog>
+<script>
+const RAW_SOURCE="chapter 16 \n\n16.1    Characteristics of Fungi \n\n\n• Fungi lack chlorophyll, while plants \nhave this pigment. \na Fungal cell walls contain a carbohydrate \ncalled chitin; plant cell walls have \ncellulose. \n• Most fungi are not truly multicellular \nlike plants. \n• Fungi are heterotrophic, while plants \nare autotrophic. \n\nFungi Share a Combination \nof Characteristics \n\nFungi generally have life cycles involving two \nphases: a growth (vegetative) phase and a \nreproductive phase. A major group of fungi, \nthe molds, which you have come to appreciate \nalready from the chapter opener, grow as long, \ntangled filaments of cells that give rise to visi\nble colonies (EHISMS^S)- Another group, \nthe yeasts, are unicellular organisms whose \ncolonies on agar visually resemble bacterial \ncolonies (f^^^^^EH)- Yet other forms are \ndimorphic; usually at ambient temperature \n(25°C) they grow as filamentous molds, but at \nbody temperature (37°C) they convert to uni\ncellular pathogenic yeast forms. \nWith the notable exception of yeasts, fungi \nconsist of masses of intertwined filaments \ncalled hyphae (sing., hypha). The hyphae are \nthe morphological unit of a filamentous fungus \nand individual hyphae usually are visible only \nwith the aid of a microscope (BfiPfHTffiC^Tli). \nHyphae have a broad diversity of forms and \ncan be highly branched. A thick mass of \nhyphae is called a mycelium (pi., mycelia\n\n\nBeing eukaryotic organisms, fungi have \none or more nuclei as well as a range of \norganelles including mitochondria, an \nendomembrane system, ribosomes, and a \ncytoskeleton. The cell wall is composed of \nlarge amounts of chitin. Chitin is a carbohy\ndrate polymer of acetylglucosamine units; that \nis, glucose molecules containing amino and \nacetyl groups. The cell wall provides rigidity\n\n\nHypha Structure. (A) A false-color \nscanning electron micrograph of fungal hyphae growing \non a leaf surface. (Bar = 40 pm.) (B) Molds have hyphae \nthat are either septate or nonseptate. Septa compartmen\ntalize hyphae into separate cells, although the septa have \na pore through which cytoplasm and nuclei can move. \nOther fungi have nonseptate hyphae. \nQ: What unique structural features are presented in\n\n\nand strength, which, like the cell wall of bac\nterial cells, allows the cells to resist bursting \ndue to high internal water pressure. \nI n many species of fungi, hyphal cross \nwalls, called septa (sing., septum), divide the \ncytoplasm into separate cells \nSuch fungi are described as septate. \n\n\n\nIn other \nfungal species, such as the common bread mold \nRhizopus, t\nhe filaments are nonseptate. \nexamples, such hyphae are considered coeno\ncytic, meaning they contain many nuclei in a \ncommon cytoplasm. \nBecause fungi absorb preformed organic \nmatter, they are described as heterotrophic \norganisms. Most are saprobes, feeding o n \ndead or d e c a y i n g organic matter. Together \nwith many bacterial species, these fungi make \nup the decomposers (see Chapter 3), recy\ncling vast quantities of organic matter \n\n\nFungal Growth Is Influenced \nby Several Factors \n• Fungal growth is dependent on moisture, adequate \nchemical nutrients, and physical factors. \nFungi acquire their nutrients through absorp\ntion, either as saprobes or pathogens. Being \nmostly terrestrial organisms, the molds and \nyeasts secrete enzymes into the surrounding \nenvironment that break down (hydrolyze) \ncomplex organic compounds into simpler \nones. As a result of this extracellular diges\ntion, simpler compounds, like glucose and \namino acids, can be absorbed. \n\n\n\nMycelial extension occurs by the elongation \nor growth of the hyphae. The nuclei divide by \nmitosis and growth of these mycelial fungi \ninvolves lengthening and branching of the \nhyphae at the hyphal tips.\n\n\nOxygen. The majority of fungi are aerobic \norganisms, with the notable exception of the \nfacultative yeasts, which can grow in either \nthe presence of oxygen or under fermentation \nconditions (see Chapter 6). \nTemperature. Most fungi grow best at \nabout 23°C, a temperature close to normal \nroom temperature. Notable exceptions are the \npathogenic fungi, which grow optimally at \n37°C, which is body temperature. As men\ntioned, dimorphic fungi grow as yeastlike \ncells at 37°C and a mycelium at 23°C. Psy\nch r o phili e fungi grow at still lower tempera\ntures, such as the 5°C found in a normal \nrefrigerator. \npH. Many fungi thrive under mildly \nacidic conditions at a pH between 5 a n d 6. \nAcidic soil therefore may favor fungal turf dis\neases, in which case lime (calcium carbonate) \nis added to neutralize the soil. Mold contami\nnation also is common in acidic foods such as \nsour cream, citrus fruits, yogurt, and most \nvegetables. Moreover, the acidity in breads and \ncheese encourages fungal growth. Blue \n(Roquefort) cheese, for example, consists of \nmilk curds in which the mold \nroquejorti\n i\nPenicillium \ns growing ( ^HE®I B) . \nNormally, high concentrations of sugar are \nconducive to growth, and laboratory media for \nfungi usually contain extra glucose; examples \ninclude Sabouraud dextrose (glucose) agar \nand potato dextrose agar. \n\n\nMany fungi also live in a mutually benefi\ncial relationship with other species in nature \nthrough a symbiotic association called mutual\nism (see Chapter 3). Fungi called mycorrhizae \n(rhiza\n = \"root\") live harmoniously with plants \nwhere the hyphae of these fungi invade or \nenvelop the roots of plants (iaHIIsaisiS^i). \nThese mycorrhizae consume some of the car\n\nRoquefort Cheese. Roquefort cheese is \nmade from cow's milk and contains the mold Penicillium \nroquefortii. \nQ: Why would a mold be added to the ripening process of \ncheeses such as this? \n\n PsychrophiLic: \nRefers to organisms \nthat prefer to grow at \ncold temperatures. \n\n\nbohydrates produced by the plants, but in \nreturn act as a second root system, contribut\ning essential minerals and water to promote \nplant growth (QmS I B I )- Mycorrhizae \nhave been found in plants from salt marshes, \ndeserts, and pine forests. In fact, these benefi\ncial fungi live in and around the roots of 95% \nof examined plant species. \nBesides the mycorrhizae, most plants \nexamined also contain fungal endophytes, \nwhich are fungi living and growing entirely \nwithin plants, especially leaf tissue. They do \nnot cause disease but, rather like mycor\nrhizae, they provide better or new growth \nopportunities for the plant.\n\n\nReproduction in Fungi Involves \nSpore Formation \n• Fungal reproduction may take place by asexual as \nwell as by sexual processes. \nSporulation is the process of spore formation. \nIt usually occurs in structures called fruiting \nbodies, which represent the part of a fungus in \nwhich spores are formed and from which they \nare released. These structures may be asexual \nand invisible to the naked eye, or sexual struc\ntures, such as the macroscopic mushrooms. \nAsexual reproduction. Asexual reproduc\ntive structures develop at the ends of special\nized hyphae. As a result of mitotic divisions, \nthousands of spores are produced, all geneti\ncally identical. \nMany asexual spores develop within sacs \nor vessels called sporangia (sing., spo\nrangium; angio = \"vessel\") ( I HE EB I ) . \nAppropriately, the spores are called sporan\ngiospores. Other fungi produce spores on \nsupportive structures called conidiophores \n( I BSEE i l ) . These unprotected, dust-like \nspores are known as conidia (sing., conidium; \nconidio\n = \"dust\"). Fungal spores are extremely \nlight and are blown about in huge numbers \nby wind currents. In yet other fungi, spores \nmay form simply by fragmentation of the \nhyphae yielding arthrospores (arthro = \n\"joint\"). The fungi that cause athlete's foot \nmultiply in this manner. \nMany yeasts reproduce asexually by bud\nding. In this process, the cell becomes swollen at \none edge, and a new cell called a blastospore, \n(blasto = \"bud\") develops (buds) from the parent \ncell ( — m ) . Eventual\n(B) \nly, the spore breaks \nfree to live independently. The parent cell can \ncontinue to produce additional blastospores. \nOnce free of the fruiting body, spores \nlanding in an appropriate environment have \nthe capability of germinating to reproduce \nnew unicellular yeast cells or a new hypha \n( ^EHESMiB) • Continued growth will even\ntually form a mycelium. \nSexual reproduction. Many fungi also \nproduce spores by sexual reproduction. In this \nprocess, opposite mating types come together \nand fuse W3SSS33MM)• Because the nuclei are \ngenetically different in each mating type, the \nfusion cell represents a heterokaryon (hetero = \n\n\ndifferent\"; karyo = \"nucleus\"); that is, a cell \nwith genetically dissimilar nuclei existing for \nsome length of time in a common cytoplasm. \nEventually the nuclei fuse and a diploid cell is formed. The chromosome number soon is halved by meiosis, returning the ceil or organ\nism to a haploid condition\n\nMating types: ep\nar\nat\ne mycelia S\nep\nar\nat\ne mycelia \n o\nf the same fungus \nr separate hyphae \n o\n o\nf the same mycelium. \n\n\n\nA visible fruiting body often results during \nsexual reproduction and it is the location of \nthe spores. Perhaps the most recognized fruit\ning body from which spores are produced is \nthe mushroom. Haploid spores develop from \nspecialized cells. Sexual reproduction is advantageous \nbecause it provides an opportunity for the evolution of new genetic forms better adapted to \nthe environment than the parent forms. For \nexample, a fungus may become resistant to \nfungicides as a result of chromosomal changes \nduring sexual reproduction.\n\n\n16.2    The Classification of Fungi \n\n\nFungi Can Be Classified \ninto Five Different Phyla \n\n\nA fungus can be cataloged into one of five \nphyla, depending on its mode of sexual repro\nduction. These phyla are the Chytridiomycota, \nGlomeromycota, Zygomycota, Ascomycota, \nand the Basidiomycota. If the fungus lacks a \nrecognized sexual cycle, it is placed into an \ninformal group called the mitosporic fungi. \nThe Chytridiomycota and Glomero\nmycota. The oldest known fungi are related to \ncertain members of the Chytridiomycota, com\nmonly called chytrids. Members of the phylum \ngive us clues about the origin of fungi. First, \nchytrids are predominantly aquatic, and not ter\nrestrial, organisms. This means the fungi origi\nnated in the water along with plants and ani\nmals. Secondly, being aquatic, chytrids have \nflagellated reproductive cells. No other fungi \nhave motile flagellate cells, suggesting the other \nfungi lost this trait at some point in their evolu\ntionary7 history. Finally, like other fungi, chytrids \nhave chitin strengthening their cell walls.\n\n\nThe Glomeromycota form what some \nconsider the most extensive symbiosis on \nEarth. These fungi represent a group of \nmycorrhizae that exist within the roots of \nmore than 80 percent of the world's land \nplants. They do not kill the plants but rather interact mutualistically by providing essential \nphosphate and other micronutrients The Zygomycota. The phylum Zygomy\ncota consists of a group of fungi (zygomycetes) \ninhabiting terrestrial environments. Familiar \nrepresentatives include fast-growing bread \nmolds and other molds typically growing on \nspoiled fruits with high sugar content or on \nacidic vegetables \n\nThe \nzygomycetes have chitinous cell walls and grow \nas mycelia with nonseptate hyphae. During sex\nual reproduction, sexually opposite mating types \nfuse, forming a unique, heterokaryotic, diploid \nzygospore (\n\n\nThe Ascomycota. Members of phylum \nAscomycota (asco = \"sac\") or sac fungi, com\nmonly are called the ascomycetes. They are \nvery diverse, account for about 75 percent of \nall known fungi. The phyla contains many \ncommon and useful fungi, including Saccha\nromyces \ncerevisiae\n (\nBak\ner'\ns yeast), \nMorchella \nesculentum\n (\nthe edible morel), and \nPenicillium \n\n\nchrysogenum\n (\nthe mold that produces peni\ncillin) ( xsmmmm) . The phylum also has \nseveral members associated with illness and \ndisease. Aspergillus \nflay us, produces aflatoxin, \na fungal contaminant of nuts and stored grain \nthat is both a toxin and the most potent \nknown natural carcinogen; Cryphonectria \nasitica,\n r\nespon\nsibl\npar\ne for the death of 4 billion \nchestnut trees in the eastern United States; \nand Candida albicans,\n c\n(A) \nause of thrush, diaper \nrash, and vaginitis. \n\n\nAs a group, the ascomycetes have the abil\nity to form conidia through asexual reproduc\ntion or ascospores through sexual reproduc\ntion. Ascospores are formed within a \nreproductive structure called an ascus (pi. \nasci), within which eight haploid ascospores \nform Some ascomycetes form symbioses with \nplant roots (mycorrhizae) or the leaves and \nstems of plants (endophytes). Ascomycetes \nalso are the most frequent fungal partner in \nlichens. A lichen is a mutualistic association \nbetween a fungus and a photosynthetic organ\nism such as a cyanobacterium or green alga\n\n Ascomycetes and Spores. (A) Cross section of an ascocarp on an apple leaf. (Bar = 20 |xm.) (B) A higher magnification of several \nasci, each containing eight ascospores. (Bar = 5 |im.) \n\nLichens. (A) A cross section of a lichen, showing the upper and lower surfaces where tightly coiled fungal hyphae enclose photosyn\nthetic algal cells. On the upper surface, a fruiting body, or ascocarp, has formed. Airborne clumps of algae and fungus called soredia are dispersed from \nthe ascocarp to propagate the lichen. Loosely woven fungi at the center of the lichen permit the passage of nutrients, fluids, and gases. (B) A false-color \nscanning electron micrograph of the close, intimate contact between fungal hyphae (orange) and an alga cell (green). (Bar = 2 p.m.) (C) A typical \n\n\nThe Basidiomycota. The basidiomycetes are characterized by sexual reproductive structures that usually are macroscopic. These \ninclude (A) the mushrooms, such as this species of Amanita muscaria, and (B) the puffballs, which release spores in what appears like a puff of smoke \n(arrow).\n\n\nThe Basidiomycota. Members of the phy\nlum Basidiomycota, commonly known as \nbasidiomycetes, are club fungi. The Basid\niomycota contains about 30,000 identified \nspecies, representing 37 percent of the known \nspecies of true fungi. The Basidiomycota are \nunicellular or multicellular, sexual or asexual, \nand terrestrial or aquatic. The most recog\nnized members are the mushrooms and puff\nballs (•awisi^isjjuyjMgiV Some Basidiomycota \nform mycorrhizae while others are important \nplant pathogens, such as the so-called \"rusts\" \nand \"smuts\" that infect cereals ancl other \ngrasses. Rust fungi are so named because of \nthe rusty, orange-red color of the infected \nplant, while smut fungi are characterized by \nsooty black masses of spores forming on \nleaves and other plant parts.\n\n\nThe name basidiomycete refers to the \nreproductive structure on which sexual spores \nare produced. In many mushrooms, the \nunderside of the cap is lined with \"gills\" on \nwhich club-shaped basidia (sing, basidium; \nbasidium\n = \"small pedestal\") are formed \n(BBSEUBnai). Within these basidia, the \nhaploid, sexual spores, called basidiospores, \nare produced. \n\n\nThe Mitosporic Fungi. Certain fungi lack a \nknown sexual cycle of reproduction; conse\nquently, they are labeled with the term \nmitosporic fungi because the asexual spores \nare the product of mitosis. \n\n\nAmong the mitosporic fungi a few are \npathogenic for humans. These fungi usually \nreproduce by asexual spores, budding, or frag\nmentation, where the hyphal segments are \ncommonly blown about with dust or deposited \non environmental surfaces. For example, frag\nments of the athlete's foot fungus are some\ntimes left on towels and shower room floors. \n\n\n";
+// Lesson text. Elements with class "src" hold the original chapter wording (OCR errors corrected).
+const COURSE={title:"Chapter 16: Fungi",sections:{"16.1":"Characteristics of Fungi","16.2":"The Classification of Fungi"}};
+
+const IMAGES={
+ hyphae:["Branching septate Fungal hyphae.jpg","Branching septate fungal hyphae seen in a KOH mount (light microscopy).","Ajay Kumar Chaurasiya"],
+ penlab:["Penicillium labeled cropped.jpg","Penicillium under the microscope. Labelled features include hypha, conidiophore, phialide, conidia and septa.","Y_tambe"],
+ yeast:["Yeast 01.jpg","Yeast cells (Saccharomyces cerevisiae) under the microscope: unicellular fungi.","Ganesh Mohan T"],
+ budsem:["Saccharomyces cerevisiae SEM.jpg","Scanning electron micrograph of budding Saccharomyces cerevisiae cells.","M. D. Murtey & P. Ramasamy, CC BY 3.0"],
+ rhizopus:["Rhizopus clonal sporangia.jpg","Sporangia of Rhizopus, the common bread mold (light micrograph).","Curtis Clark"],
+ conidia:["Penicillium glabrum conidiophores.jpg","Conidiophores of Penicillium glabrum bearing conidia at their tips.","CDC / Dr. Lucille K. Georg, public domain"],
+ roquefort:["Roquefort cheese.jpg","Roquefort cheese: the coloured veins are growth of the mold Penicillium.","Dominik Hundhammer, CC BY-SA 3.0"],
+ am:["Arbuscular mycorrhiza microscope.jpg","Arbuscular mycorrhiza: flax root cells containing arbuscules of the fungus.","Msturmel, public domain"],
+ chytrid:["CSIRO ScienceImage 1392 Scanning Electron Micrograph of Chytrid Fungus.jpg","Zoospore and sporangia of a chytrid fungus, Batrachochytrium dendrobatidis (SEM).","Dr Alex Hyatt, CSIRO"],
+ zygo:["Zygo1003.jpg","Rhizopus zygosporangium (containing the zygospore) held between two suspensor cells.","Jon Houseman"],
+ morel:["Speise Morchel Morchella esculenta.jpg","The edible morel (Morchella), a member of the Ascomycota.","Holger Krisp"],
+ asci:["Morchella esculenta 376352998.jpg","Asci of a morel with developing ascospores.","Matej Frančeškin"],
+ aflavus:["Aspergillus flavus 01.jpg","Aspergillus flavus, the producer of aflatoxin.","Wikimedia Commons contributor"],
+ candida:["Candida albicans.jpg","Candida albicans grown on agar (light microscopy).","Y_tambe"],
+ lichen:["Corte transversal de talo heterómero de liquen.jpg","Cross section of a lichen thallus (light microscopy).","B. A. Segura Torres & P. Vieto Bonilla"],
+ amanita:["Fly Agaric mushroom 04.jpg","Amanita muscaria, a mushroom (Basidiomycota).","Wikimedia Commons contributor"],
+ puffball:["Puffballs emitting spores.jpg","A puffball releasing its spores like a puff of smoke.","Lesmalvern, CC BY-SA 4.0"],
+ basidia:["Coprinus basidia.jpg","Cross section of Coprinus gills showing basidia (light micrograph).","Curtis Clark"],
+ rust:["Stem rust close up.jpg","Stem rust (Puccinia graminis) on wheat: note the orange-red colour.","Yue Jin, USDA-ARS, public domain"]
+};
+
+const P=(t)=>`<p class="src">${t}</p>`;
+const H=(t)=>`<h3 class="src">${t}</h3>`;
+const DEF=(term,t)=>`<div class="def"><span class="def-term">${term}</span><p class="src">${t}</p></div>`;
+const FACT=(t)=>`<div class="fact"><span class="tag">Key fact</span><p class="src">${t}</p></div>`;
+const KP=(a)=>`<ul class="points">${a.map(x=>`<li class="src">${x}</li>`).join('')}</ul>`;
+const IMG=(k)=>`<figure data-img="${k}"></figure>`;
+const SVGF=(k,c)=>`<figure data-svg="${k}"><figcaption>${c}</figcaption></figure>`;
+const MAP=(k)=>`<figure data-map="${k}"></figure>`;
+const TABLE=(title,head,rows)=>`<div class="tablewrap"><table><caption>${title}</caption><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const MORE=(title,body)=>`<details><summary>${title}</summary><div>${body}</div></details>`;
+const FIGQ=(label,t)=>`<div class="figtext"><span class="tag">${label}</span><p class="src">${t}</p></div>`;
+
+const LESSONS=[
+{id:"l1",sec:"16.1",title:"What Makes a Fungus: Plants, Molds, Yeasts and Dimorphism",html:
+H("16.1 Characteristics of Fungi")+
+KP([
+"Fungi lack chlorophyll, while plants have this pigment.",
+"Fungal cell walls contain a carbohydrate called <b>chitin</b>; plant cell walls have <b>cellulose</b>.",
+"Most fungi are not truly multicellular like plants.",
+"Fungi are <b>heterotrophic</b>, while plants are <b>autotrophic</b>."])+
+TABLE("Comparison: fungi and plants",["Feature","Fungi","Plants"],[
+["Chlorophyll","Lacking","Present"],["Cell wall carbohydrate","Chitin","Cellulose"],["Multicellularity","Most are not truly multicellular","Truly multicellular"],["Nutrition","Heterotrophic","Autotrophic"]])+
+H("Fungi Share a Combination of Characteristics")+
+P("Fungi generally have life cycles involving two phases: a <b>growth (vegetative) phase</b> and a <b>reproductive phase</b>.")+
+P("A major group of fungi, the <b>molds</b>, which you have come to appreciate already from the chapter opener, grow as long, tangled filaments of cells that give rise to visible colonies.")+
+IMG("penlab")+
+P("Another group, the <b>yeasts</b>, are unicellular organisms whose colonies on agar visually resemble bacterial colonies.")+
+IMG("yeast")+
+DEF("Dimorphic fungi","Yet other forms are <b>dimorphic</b>; usually at ambient temperature (25°C) they grow as filamentous molds, but at body temperature (37°C) they convert to unicellular pathogenic yeast forms.")+
+SVGF("dimorph","Dimorphism: the same fungus changes growth form with temperature.")+
+TABLE("Molds, yeasts and dimorphic forms",["Group","Form","Detail from the chapter"],[
+["Molds","Long, tangled filaments of cells","Give rise to visible colonies"],["Yeasts","Unicellular","Colonies on agar resemble bacterial colonies"],["Dimorphic fungi","Mold at 25°C; yeast at 37°C","The yeast forms at body temperature are pathogenic"]])+
+MAP("traits")},
+
+{id:"l2",sec:"16.1",title:"Hyphae, Mycelium and the Fungal Cell",html:
+H("Hyphae and mycelium")+
+DEF("Hypha (pl. hyphae)","With the notable exception of yeasts, fungi consist of masses of intertwined filaments called <b>hyphae</b> (sing., hypha).")+
+P("The hyphae are the morphological unit of a filamentous fungus and individual hyphae usually are visible only with the aid of a microscope.")+
+P("Hyphae have a broad diversity of forms and can be highly branched.")+
+DEF("Mycelium (pl. mycelia)","A thick mass of hyphae is called a <b>mycelium</b> (pl., mycelia).")+
+IMG("hyphae")+
+H("The eukaryotic cell and its wall")+
+P("Being <b>eukaryotic</b> organisms, fungi have one or more nuclei as well as a range of organelles including mitochondria, an endomembrane system, ribosomes, and a cytoskeleton.")+
+SVGF("cell","Schematic fungal cell showing the organelles named in the chapter.")+
+P("The cell wall is composed of large amounts of chitin.")+
+DEF("Chitin","<b>Chitin</b> is a carbohydrate polymer of <b>acetylglucosamine</b> units; that is, glucose molecules containing amino and acetyl groups.")+
+SVGF("chitin","Simplified schematic of chitin as a chain of repeating acetylglucosamine units (not a full chemical structure).")+
+FACT("The cell wall provides rigidity and strength, which, like the cell wall of bacterial cells, allows the cells to resist bursting due to high internal water pressure.")+
+H("Septate and nonseptate hyphae")+
+DEF("Septum (pl. septa)","In many species of fungi, hyphal cross walls, called <b>septa</b> (sing., septum), divide the cytoplasm into separate cells.")+
+P("Such fungi are described as <b>septate</b>.")+
+P("In other fungal species, such as the common bread mold <i>Rhizopus</i>, the filaments are <b>nonseptate</b>.")+
+DEF("Coenocytic","In such examples, such hyphae are considered <b>coenocytic</b>, meaning they contain many nuclei in a common cytoplasm.")+
+SVGF("septa","Septate hyphae (with pores in the septa) compared with nonseptate, coenocytic hyphae.")+
+FIGQ("Figure: Hypha Structure","Hypha Structure. (A) A false-color scanning electron micrograph of fungal hyphae growing on a leaf surface. (Bar = 40 µm.) (B) Molds have hyphae that are either septate or nonseptate. Septa compartmentalize hyphae into separate cells, although the septa have a pore through which cytoplasm and nuclei can move. Other fungi have nonseptate hyphae.")+
+MORE("Figure question (incomplete in the source file)",P("Q: What unique structural features are presented in")+"<p class='note'>The sentence stops here in the original file. See Source &amp; Review Notes.</p>")+
+TABLE("Septate and nonseptate hyphae",["Feature","Septate","Nonseptate (coenocytic)"],[
+["Cross walls (septa)","Present","Absent"],["Cytoplasm","Divided into separate cells; pores let cytoplasm and nuclei move","Common cytoplasm with many nuclei"],["Example given","—","<i>Rhizopus</i> (common bread mold)"]])+
+H("Heterotrophic nutrition and decomposers")+
+P("Because fungi absorb preformed organic matter, they are described as <b>heterotrophic</b> organisms.")+
+DEF("Saprobes","Most are <b>saprobes</b>, feeding on dead or decaying organic matter.")+
+FACT("Together with many bacterial species, these fungi make up the <b>decomposers</b> (see Chapter 3), recycling vast quantities of organic matter.")},
+
+{id:"l3",sec:"16.1",title:"Factors That Influence Fungal Growth",html:
+H("Fungal Growth Is Influenced by Several Factors")+
+KP(["Fungal growth is dependent on moisture, adequate chemical nutrients, and physical factors."])+
+MAP("growth")+
+H("Nutrient absorption")+
+P("Fungi acquire their nutrients through <b>absorption</b>, either as saprobes or pathogens.")+
+P("Being mostly terrestrial organisms, the molds and yeasts secrete enzymes into the surrounding environment that break down (<b>hydrolyze</b>) complex organic compounds into simpler ones.")+
+P("As a result of this <b>extracellular digestion</b>, simpler compounds, like glucose and amino acids, can be absorbed.")+
+SVGF("digest","The process of extracellular digestion and absorption.")+
+H("Mycelial growth")+
+P("Mycelial extension occurs by the elongation or growth of the hyphae.")+
+P("The nuclei divide by <b>mitosis</b> and growth of these mycelial fungi involves lengthening and branching of the hyphae at the hyphal tips.")+
+SVGF("tip","Hyphae lengthen and branch at their tips.")+
+H("Oxygen")+
+P("<b>Oxygen.</b> The majority of fungi are <b>aerobic</b> organisms, with the notable exception of the <b>facultative yeasts</b>, which can grow in either the presence of oxygen or under fermentation conditions (see Chapter 6).")+
+H("Temperature")+
+P("<b>Temperature.</b> Most fungi grow best at about 23°C, a temperature close to normal room temperature.")+
+P("Notable exceptions are the <b>pathogenic fungi</b>, which grow optimally at 37°C, which is body temperature.")+
+P("As mentioned, dimorphic fungi grow as yeastlike cells at 37°C and a mycelium at 23°C.")+
+P("<b>Psychrophilic</b> fungi grow at still lower temperatures, such as the 5°C found in a normal refrigerator.")+
+DEF("Psychrophilic","PsychrophiLic: Refers to organisms that prefer to grow at cold temperatures.".replace("PsychrophiLic","Psychrophilic"))+
+SVGF("temp","Temperatures mentioned in the chapter.")+
+H("pH")+
+P("<b>pH.</b> Many fungi thrive under mildly acidic conditions at a pH between 5 and 6.")+
+P("Acidic soil therefore may favor fungal <b>turf diseases</b>, in which case <b>lime (calcium carbonate)</b> is added to neutralize the soil.")+
+P("Mold contamination also is common in acidic foods such as sour cream, citrus fruits, yogurt, and most vegetables.")+
+P("Moreover, the acidity in breads and cheese encourages fungal growth.")+
+P("Blue (Roquefort) cheese, for example, consists of milk curds in which the mold <i>Penicillium roquefortii</i> is growing.")+
+SVGF("ph","The mildly acidic range favoured by many fungi.")+
+IMG("roquefort")+
+MORE("Figure: Roquefort Cheese (caption and question)",
+P("Roquefort Cheese. Roquefort cheese is made from cow's milk and contains the mold <i>Penicillium roquefortii</i>.")+
+"<p class='note'>Review flag: genuine Roquefort is made from sheep's (ewe's) milk. The chapter wording is kept above.</p>"+
+P("Q: Why would a mold be added to the ripening process of cheeses such as this?")+
+"<p class='note'>The source file does not give an answer to this question.</p>")+
+H("Sugar concentration")+
+P("Normally, high concentrations of sugar are conducive to growth, and laboratory media for fungi usually contain extra glucose; examples include <b>Sabouraud dextrose (glucose) agar</b> and <b>potato dextrose agar</b>.")+
+SVGF("plates","The two laboratory media named in the chapter.")+
+TABLE("Summary of growth factors",["Factor","What favours fungal growth","Notes and exceptions"],[
+["Oxygen","Most fungi are aerobic","Facultative yeasts also grow under fermentation conditions"],["Temperature","About 23°C","Pathogens 37°C; psychrophiles as low as 5°C"],["pH","Mildly acidic, 5–6","Lime neutralizes acidic soil"],["Sugar","High concentrations","Sabouraud dextrose agar, potato dextrose agar"],["Moisture and nutrients","Required","Nutrients are absorbed after extracellular digestion"]])},
+
+{id:"l4",sec:"16.1",title:"Mutualism: Mycorrhizae and Endophytes",html:
+H("Symbiosis and mutualism")+
+DEF("Mutualism","Many fungi also live in a mutually beneficial relationship with other species in nature through a symbiotic association called <b>mutualism</b> (see Chapter 3).")+
+DEF("Mycorrhizae","Fungi called <b>mycorrhizae</b> (rhiza = \"root\") live harmoniously with plants where the hyphae of these fungi invade or envelop the roots of plants.")+
+SVGF("myco","Exchange between a plant and its mycorrhizal fungus.")+
+P("These mycorrhizae consume some of the carbohydrates produced by the plants, but in return act as a <b>second root system</b>, contributing essential minerals and water to promote plant growth.")+
+P("Mycorrhizae have been found in plants from salt marshes, deserts, and pine forests.")+
+FACT("In fact, these beneficial fungi live in and around the roots of <b>95%</b> of examined plant species.")+
+IMG("am")+
+H("Fungal endophytes")+
+DEF("Fungal endophytes","Besides the mycorrhizae, most plants examined also contain fungal <b>endophytes</b>, which are fungi living and growing entirely within plants, especially leaf tissue.")+
+P("They do not cause disease but, rather like mycorrhizae, they provide better or new growth opportunities for the plant.")+
+TABLE("Mycorrhizae and endophytes",["Feature","Mycorrhizae","Endophytes"],[
+["Location","Invade or envelop plant roots","Entirely within plants, especially leaf tissue"],["Effect on plant","Supply minerals and water","Provide better or new growth opportunities; no disease"],["Frequency","Roots of 95% of examined plant species","Most plants examined"]])+
+MAP("symbiosis")},
+
+{id:"l5",sec:"16.1",title:"Spore Formation and Asexual Reproduction",html:
+H("Reproduction in Fungi Involves Spore Formation")+
+KP(["Fungal reproduction may take place by asexual as well as by sexual processes."])+
+DEF("Sporulation","<b>Sporulation</b> is the process of spore formation.")+
+DEF("Fruiting body","It usually occurs in structures called <b>fruiting bodies</b>, which represent the part of a fungus in which spores are formed and from which they are released.")+
+P("These structures may be asexual and invisible to the naked eye, or sexual structures, such as the macroscopic mushrooms.")+
+MAP("repro")+
+H("Asexual reproduction")+
+P("<b>Asexual reproduction.</b> Asexual reproductive structures develop at the ends of specialized hyphae.")+
+FACT("As a result of mitotic divisions, thousands of spores are produced, all genetically identical.")+
+H("Sporangiospores")+
+DEF("Sporangium (pl. sporangia)","Many asexual spores develop within sacs or vessels called <b>sporangia</b> (sing., sporangium; angio = \"vessel\").")+
+P("Appropriately, the spores are called <b>sporangiospores</b>.")+
+IMG("rhizopus")+
+H("Conidia")+
+P("Other fungi produce spores on supportive structures called <b>conidiophores</b>.")+
+DEF("Conidium (pl. conidia)","These unprotected, dust-like spores are known as <b>conidia</b> (sing., conidium; conidio = \"dust\").")+
+IMG("conidia")+
+P("Fungal spores are extremely light and are blown about in huge numbers by wind currents.")+
+H("Arthrospores")+
+P("In yet other fungi, spores may form simply by <b>fragmentation</b> of the hyphae yielding <b>arthrospores</b> (arthro = \"joint\").")+
+P("The fungi that cause <b>athlete's foot</b> multiply in this manner.")+
+SVGF("spores","Three routes to asexual spores: sporangiospores, conidia and arthrospores.")+
+H("Budding in yeasts")+
+P("Many yeasts reproduce asexually by <b>budding</b>.")+
+DEF("Blastospore","In this process, the cell becomes swollen at one edge, and a new cell called a <b>blastospore</b> (blasto = \"bud\") develops (buds) from the parent cell.")+
+P("Eventually, the spore breaks free to live independently.")+
+P("The parent cell can continue to produce additional blastospores.")+
+SVGF("bud","Stages of budding in yeast.")+
+IMG("budsem")+
+H("Germination")+
+P("Once free of the fruiting body, spores landing in an appropriate environment have the capability of <b>germinating</b> to reproduce new unicellular yeast cells or a new hypha.")+
+P("Continued growth will eventually form a mycelium.")+
+TABLE("Types of asexual spores",["Spore","How or where it forms","Notes"],[
+["Sporangiospores","Inside sacs called sporangia","angio = vessel"],["Conidia","On conidiophores","Unprotected, dust-like"],["Arthrospores","Fragmentation of hyphae","Athlete's foot fungi; arthro = joint"],["Blastospores","Budding from a yeast parent cell","blasto = bud"]])},
+
+{id:"l6",sec:"16.1",title:"Sexual Reproduction",html:
+H("Sexual reproduction")+
+P("<b>Sexual reproduction.</b> Many fungi also produce spores by sexual reproduction.")+
+P("In this process, opposite <b>mating types</b> come together and fuse.")+
+DEF("Heterokaryon","Because the nuclei are genetically different in each mating type, the fusion cell represents a <b>heterokaryon</b> (hetero = \"different\"; karyo = \"nucleus\"); that is, a cell with genetically dissimilar nuclei existing for some length of time in a common cytoplasm.")+
+P("Eventually the nuclei fuse and a <b>diploid</b> cell is formed.")+
+P("The chromosome number soon is halved by <b>meiosis</b>, returning the cell or organism to a <b>haploid</b> condition.")+
+DEF("Mating types","Mating types: separate mycelia of the same fungus or separate hyphae of the same mycelium.")+
+"<p class='note'>Review flag: this definition was scrambled in the source file and has been reassembled.</p>"+
+SVGF("sexual","The sexual cycle of fungi as described in the chapter.")+
+H("Fruiting bodies and the value of sex")+
+P("A visible fruiting body often results during sexual reproduction and it is the location of the spores.")+
+P("Perhaps the most recognized fruiting body from which spores are produced is the <b>mushroom</b>.")+
+P("Haploid spores develop from specialized cells.")+
+FACT("Sexual reproduction is advantageous because it provides an opportunity for the evolution of new genetic forms better adapted to the environment than the parent forms.")+
+P("For example, a fungus may become <b>resistant to fungicides</b> as a result of chromosomal changes during sexual reproduction.")+
+TABLE("Asexual and sexual reproduction",["Feature","Asexual","Sexual"],[
+["Nuclear events","Mitotic divisions","Fusion of nuclei, then meiosis"],["Offspring genetics","All genetically identical","Opportunity for new genetic forms"],["Structures","At ends of specialized hyphae","Often a visible fruiting body, such as a mushroom"]])},
+
+{id:"l7",sec:"16.2",title:"The Five Phyla and the Chytridiomycota",html:
+H("16.2 The Classification of Fungi")+
+H("Fungi Can Be Classified into Five Different Phyla")+
+P("A fungus can be cataloged into one of five phyla, depending on its mode of sexual reproduction.")+
+P("These phyla are the <b>Chytridiomycota</b>, <b>Glomeromycota</b>, <b>Zygomycota</b>, <b>Ascomycota</b>, and the <b>Basidiomycota</b>.")+
+DEF("Mitosporic fungi","If the fungus lacks a recognized sexual cycle, it is placed into an informal group called the <b>mitosporic fungi</b>.")+
+MAP("classes")+
+TABLE("Overview of the groups",["Group","Key features from the chapter"],[
+["Chytridiomycota","Oldest known fungi are related to certain members; mostly aquatic; flagellated reproductive cells"],["Glomeromycota","Mycorrhizae in roots of more than 80% of land plants"],["Zygomycota","Terrestrial; nonseptate hyphae; zygospore"],["Ascomycota","Sac fungi; asci with eight ascospores; about 75% of known fungi"],["Basidiomycota","Club fungi; basidia and basidiospores; about 30,000 species"],["Mitosporic fungi (informal)","No known sexual cycle"]])+
+H("The Chytridiomycota")+
+P("The Chytridiomycota and Glomeromycota.")+
+P("The oldest known fungi are related to certain members of the Chytridiomycota, commonly called <b>chytrids</b>.")+
+P("Members of the phylum give us clues about the origin of fungi.")+
+P("First, chytrids are predominantly <b>aquatic</b>, and not terrestrial, organisms.")+
+FACT("This means the fungi originated in the water along with plants and animals.")+
+P("Secondly, being aquatic, chytrids have <b>flagellated reproductive cells</b>.")+
+P("No other fungi have motile flagellate cells, suggesting the other fungi lost this trait at some point in their evolutionary history.")+
+P("Finally, like other fungi, chytrids have chitin strengthening their cell walls.")+
+IMG("chytrid")+
+MAP("origin")},
+
+{id:"l8",sec:"16.2",title:"Glomeromycota and Zygomycota",html:
+H("The Glomeromycota")+
+P("The Glomeromycota form what some consider the most extensive <b>symbiosis</b> on Earth.")+
+FACT("These fungi represent a group of mycorrhizae that exist within the roots of more than <b>80 percent</b> of the world's land plants.")+
+P("They do not kill the plants but rather interact mutualistically by providing essential <b>phosphate</b> and other micronutrients.")+
+IMG("am")+
+H("The Zygomycota")+
+P("The Zygomycota. The phylum Zygomycota consists of a group of fungi (<b>zygomycetes</b>) inhabiting terrestrial environments.")+
+P("Familiar representatives include fast-growing bread molds and other molds typically growing on spoiled fruits with high sugar content or on acidic vegetables.")+
+IMG("rhizopus")+
+P("The zygomycetes have chitinous cell walls and grow as mycelia with <b>nonseptate hyphae</b>.")+
+DEF("Zygospore","During sexual reproduction, sexually opposite mating types fuse, forming a unique, heterokaryotic, diploid <b>zygospore</b>.")+
+IMG("zygo")+
+SVGF("zygocycle","Formation of the zygospore.")+
+TABLE("Glomeromycota and Zygomycota",["Feature","Glomeromycota","Zygomycota"],[
+["Lifestyle","Mycorrhizae within plant roots","Terrestrial molds"],["Examples or hosts","More than 80% of land plants","Bread molds; molds on spoiled fruits and acidic vegetables"],["Special feature","Provide phosphate and micronutrients","Nonseptate hyphae; zygospore"]])},
+
+{id:"l9",sec:"16.2",title:"Ascomycota (Sac Fungi) and Lichens",html:
+H("The Ascomycota")+
+P("<b>The Ascomycota.</b> Members of phylum Ascomycota (asco = \"sac\") or <b>sac fungi</b>, commonly are called the <b>ascomycetes</b>.")+
+FACT("They are very diverse, account for about <b>75 percent</b> of all known fungi.")+
+H("Useful members")+
+P("The phylum contains many common and useful fungi, including <i>Saccharomyces cerevisiae</i> (Baker's yeast), <i>Morchella esculentum</i> (the edible morel), and <i>Penicillium chrysogenum</i> (the mold that produces penicillin).")+
+IMG("morel")+
+H("Members associated with illness and disease")+
+P("The phylum also has several members associated with illness and disease.")+
+DEF("Aflatoxin","<i>Aspergillus flavus</i> produces <b>aflatoxin</b>, a fungal contaminant of nuts and stored grain that is both a toxin and the most potent known natural carcinogen;")+
+P("<i>Cryphonectria parasitica</i>, responsible for the death of 4 billion chestnut trees in the eastern United States;")+
+P("and <i>Candida albicans</i>, cause of thrush, diaper rash, and vaginitis.")+
+IMG("aflavus")+IMG("candida")+
+TABLE("Important ascomycetes",["Organism","Importance"],[
+["<i>Saccharomyces cerevisiae</i>","Baker's yeast"],["<i>Morchella esculentum</i>","The edible morel"],["<i>Penicillium chrysogenum</i>","Produces penicillin"],["<i>Aspergillus flavus</i>","Produces aflatoxin (toxin and carcinogen)"],["<i>Cryphonectria parasitica</i>","Killed 4 billion chestnut trees in the eastern United States"],["<i>Candida albicans</i>","Thrush, diaper rash, vaginitis"]])+
+MAP("asco")+
+H("Spores of ascomycetes")+
+P("As a group, the ascomycetes have the ability to form <b>conidia</b> through asexual reproduction or <b>ascospores</b> through sexual reproduction.")+
+DEF("Ascus (pl. asci)","Ascospores are formed within a reproductive structure called an <b>ascus</b> (pl. asci), within which <b>eight haploid ascospores</b> form.")+
+SVGF("ascus","An ascus containing eight haploid ascospores.")+
+IMG("asci")+
+FIGQ("Figure: Ascomycetes and Spores","Ascomycetes and Spores. (A) Cross section of an ascocarp on an apple leaf. (Bar = 20 µm.) (B) A higher magnification of several asci, each containing eight ascospores. (Bar = 5 µm.)")+
+H("Symbioses and lichens")+
+P("Some ascomycetes form symbioses with plant roots (mycorrhizae) or the leaves and stems of plants (endophytes).")+
+P("Ascomycetes also are the most frequent fungal partner in <b>lichens</b>.")+
+DEF("Lichen","A <b>lichen</b> is a mutualistic association between a fungus and a photosynthetic organism such as a cyanobacterium or green alga.")+
+SVGF("lichen","Simplified lichen cross section based on the chapter's figure description.")+
+IMG("lichen")+
+FIGQ("Figure: Lichens","Lichens. (A) A cross section of a lichen, showing the upper and lower surfaces where tightly coiled fungal hyphae enclose photosynthetic algal cells. On the upper surface, a fruiting body, or ascocarp, has formed. Airborne clumps of algae and fungus called <b>soredia</b> are dispersed from the ascocarp to propagate the lichen. Loosely woven fungi at the center of the lichen permit the passage of nutrients, fluids, and gases. (B) A false-color scanning electron micrograph of the close, intimate contact between fungal hyphae (orange) and an alga cell (green). (Bar = 2 µm.) (C) A typical")+
+"<p class='note'>Review flags: part (C) of this caption is cut off in the source. Soredia are usually described as forming on the lichen body (thallus) rather than being released from the ascocarp; check this with your instructor.</p>"},
+
+{id:"l10",sec:"16.2",title:"Basidiomycota (Club Fungi)",html:
+FIGQ("Figure: Basidiomycete fruiting bodies","The Basidiomycota. The basidiomycetes are characterized by sexual reproductive structures that usually are macroscopic. These include (A) the mushrooms, such as this species of <i>Amanita muscaria</i>, and (B) the puffballs, which release spores in what appears like a puff of smoke (arrow).")+
+IMG("amanita")+IMG("puffball")+
+H("The Basidiomycota")+
+P("<b>The Basidiomycota.</b> Members of the phylum Basidiomycota, commonly known as <b>basidiomycetes</b>, are <b>club fungi</b>.")+
+FACT("The Basidiomycota contains about <b>30,000</b> identified species, representing <b>37 percent</b> of the known species of true fungi.")+
+P("The Basidiomycota are unicellular or multicellular, sexual or asexual, and terrestrial or aquatic.")+
+P("The most recognized members are the mushrooms and puffballs.")+
+P("Some Basidiomycota form mycorrhizae while others are important plant pathogens, such as the so-called \"<b>rusts</b>\" and \"<b>smuts</b>\" that infect cereals and other grasses.")+
+P("Rust fungi are so named because of the rusty, orange-red color of the infected plant, while smut fungi are characterized by sooty black masses of spores forming on leaves and other plant parts.")+
+IMG("rust")+
+TABLE("Rusts and smuts",["Feature","Rusts","Smuts"],[
+["Hosts","Cereals and other grasses","Cereals and other grasses"],["Appearance","Rusty, orange-red colour of the infected plant","Sooty black masses of spores on leaves and other parts"]])+
+H("Basidia and basidiospores")+
+P("The name basidiomycete refers to the reproductive structure on which sexual spores are produced.")+
+DEF("Basidium (pl. basidia)","In many mushrooms, the underside of the cap is lined with \"<b>gills</b>\" on which club-shaped <b>basidia</b> (sing., basidium; basidium = \"small pedestal\") are formed.")+
+P("Within these basidia, the haploid, sexual spores, called <b>basidiospores</b>, are produced.")+
+SVGF("basidium","Where basidiospores are produced: cap, gills and basidium.")+
+IMG("basidia")+
+MAP("basidio")+
+TABLE("Ascomycota and Basidiomycota",["Feature","Ascomycota","Basidiomycota"],[
+["Common name","Sac fungi","Club fungi"],["Sexual structure","Ascus","Basidium"],["Sexual spores","Ascospores (eight per ascus)","Basidiospores"],["Share of known fungi (as stated)","About 75 percent","37 percent of true fungi"]])+
+"<p class='note'>Review flag: the chapter's two percentages (75% and 37%) add to more than 100%. Both are kept as written.</p>"},
+
+{id:"l11",sec:"16.2",title:"The Mitosporic Fungi",html:
+H("The Mitosporic Fungi")+
+DEF("Mitosporic fungi","Certain fungi lack a known sexual cycle of reproduction; consequently, they are labeled with the term <b>mitosporic fungi</b> because the asexual spores are the product of mitosis.")+
+P("Among the mitosporic fungi a few are pathogenic for humans.")+
+P("These fungi usually reproduce by asexual spores, budding, or fragmentation, where the hyphal segments are commonly blown about with dust or deposited on environmental surfaces.")+
+P("For example, fragments of the <b>athlete's foot</b> fungus are sometimes left on towels and shower room floors.")+
+SVGF("mito","How mitosporic fungi reproduce and spread.")+
+TABLE("Sexual phyla and mitosporic fungi",["Feature","Five phyla","Mitosporic fungi"],[
+["Sexual cycle","Classified by mode of sexual reproduction","No known sexual cycle"],["Status","Formal phyla","Informal group"]])}
+];
+
+const FLAGS=[
+["Chapter opening","Figure references such as “(EHISMS^S)” and “(BfiPfHTffiC^Tli)” are unreadable scanner text.","Removed. They carry no readable information; the original file is shown in full below."],
+["Hyphae","“mycelium (pi., mycelia” has a wrong letter and no closing bracket.","Corrected to “(pl., mycelia).”"],
+["Hyphal septa","“79 examples, such hyphae are considered coenocytic” – the start of the sentence is missing.","Shown as “In such examples, such hyphae…”. Please check against your book."],
+["Hypha figure question","“Q: What unique structural features are presented in” stops mid-sentence.","Kept as written. No ending has been guessed."],
+["Growth","Dimorphic fungi: ambient temperature is given as 25°C in one place and the mycelium at 23°C in another.","Both values kept."],
+["Roquefort","“roquejorti i” is a scanning error; the caption spells it “roquefortii”.","Written as P. roquefortii. The usual modern spelling is P. roqueforti."],
+["Roquefort","The caption says Roquefort is made from cow's milk.","Scientific accuracy: genuine Roquefort is made from sheep's (ewe's) milk. Text kept."],
+["Roquefort question","The question about adding mold to cheese has no answer in the source.","Not answered and not used in quizzes."],
+["Budding","“Eventual (B) ly” was split by a figure label.","Joined as “Eventually”."],
+["Sexual reproduction","“returning the ceil or organism”","Corrected to “cell”."],
+["Sexual reproduction","The “Mating types” definition is scrambled across several broken lines.","Reassembled as “separate mycelia of the same fungus or separate hyphae of the same mycelium.” Please verify."],
+["Chytrids","“evolutionary7 history”","Corrected."],
+["Ascomycota","“The phyla contains”","Corrected to “The phylum contains”."],
+["Ascomycota","“Morchella esculentum”","Kept. The usual scientific spelling is Morchella esculenta."],
+["Ascomycota","“Penicillium chrysogenum” is named as the penicillin mold.","Kept. Some newer research assigns Fleming's penicillin-producing strain to P. rubens."],
+["Ascomycota","“Aspergillus flay us,”","Corrected to Aspergillus flavus."],
+["Ascomycota","“Cryphonectria asitica, r espon sibl par e” is broken.","Reconstructed as “Cryphonectria parasitica, responsible”. Please verify."],
+["Ascomycota","“(A) ause of thrush”","Corrected to “cause of thrush”."],
+["Lichens","Caption part “(C) A typical” is cut off.","Kept as written."],
+["Lichens","Soredia are said to be dispersed from the ascocarp.","Soredia are usually described as forming on the thallus. Check with your instructor."],
+["Basidiomycota","“cereals ancl other grasses”","Corrected to “and”."],
+["Percentages","Ascomycota ≈ 75% of known fungi and Basidiomycota = 37% of true fungi cannot both be shares of the same total.","Both kept. Learn the figures your course expects, and ask your instructor."],
+["Classification","The five-phylum scheme is the textbook's. Newer classifications arrange some groups differently.","Lessons and questions follow the textbook."],
+["Missing material","The file contains no named scientists, no dates and no experiments.","None were invented. Those question categories use the chapter's stated findings and evidence-based conclusions only."]
+];
+
+const QB=[];
+const CATS={mcq:"Multiple Choice",tf:"True or False",fill:"Fill in the Blanks",match:"Matching",order:"Ordering",ident:"Identification",term:"Scientific Terminology",disc:"Discoveries & Findings",exp:"Experiments & Theories",comp:"Comparisons & Classifications"};
+// M(category, lesson, difficulty, question, correct, [[wrong, why]...], explanation, source quote)
+function M(c,l,d,q,a,w,e,s){QB.push({c,f:'mc',l,d,q,a,w,e,s})}
+function T(l,d,q,a,e,s){QB.push({c:'tf',f:'tf',l,d,q,a,e,s})}
+function F(c,l,d,q,a,e,s){QB.push({c,f:'fill',l,d,q,a,e,s})}
+function X(c,l,d,q,pairs,e,s){QB.push({c,f:'match',l,d,q,pairs,e,s})}
+function O(l,d,q,items,e,s){QB.push({c:'order',f:'order',l,d,q,items,e,s})}
+
+// ---------- l1
+M('mcq','l1',1,"Which pigment do plants have that fungi lack?","Chlorophyll",[["Chitin","Chitin is a cell wall carbohydrate that fungi do have; it is not a pigment."],["Cellulose","Cellulose is the carbohydrate of plant cell walls, not a pigment."],["Aflatoxin","Aflatoxin is a toxin produced by Aspergillus flavus."]],"The chapter states that fungi lack chlorophyll.","Fungi lack chlorophyll, while plants have this pigment.");
+M('comp','l1',1,"Which carbohydrate pairing for cell walls is correct?","Fungi: chitin; plants: cellulose",[["Fungi: cellulose; plants: chitin","This reverses the two carbohydrates."],["Both contain only chitin","Plant cell walls have cellulose."],["Both contain only cellulose","Fungal cell walls contain chitin."]],"Fungal walls contain chitin, whereas plant walls have cellulose.","Fungal cell walls contain a carbohydrate called chitin; plant cell walls have cellulose.");
+T('l1',1,"Fungi are autotrophic organisms, like plants.",false,"Fungi are heterotrophic; plants are autotrophic.","Fungi are heterotrophic, while plants are autotrophic.");
+T('l1',2,"Most fungi are truly multicellular in the same way plants are.",false,"The chapter says most fungi are not truly multicellular like plants.","Most fungi are not truly multicellular like plants.");
+F('fill','l1',1,"Fungal life cycles generally involve a growth (vegetative) phase and a ______ phase.",["reproductive","reproduction"],"The two phases are growth (vegetative) and reproductive.","Fungi generally have life cycles involving two phases: a growth (vegetative) phase and a reproductive phase.");
+M('ident','l1',1,"Identify the group: unicellular fungi whose colonies on agar resemble bacterial colonies.","Yeasts",[["Molds","Molds grow as long, tangled filaments of cells."],["Mycorrhizae","Mycorrhizae are fungi associated with plant roots."],["Lichens","A lichen is an association between a fungus and a photosynthetic organism."]],"Yeasts are unicellular and their colonies look like bacterial colonies.","Another group, the yeasts, are unicellular organisms whose colonies on agar visually resemble bacterial colonies.");
+M('ident','l1',1,"Which fungi grow as long, tangled filaments of cells that form visible colonies?","Molds",[["Yeasts","Yeasts are unicellular."],["Blastospores","A blastospore is a new cell formed by budding."],["Basidia","Basidia are club-shaped spore-producing structures."]],"Molds are the filamentous group described here.","A major group of fungi, the molds, which you have come to appreciate already from the chapter opener, grow as long, tangled filaments of cells that give rise to visible colonies.");
+M('mcq','l1',2,"A dimorphic fungus is moved from room temperature to body temperature. What typically happens?","It converts from a filamentous mold to a unicellular pathogenic yeast",[["It converts from a yeast to a filamentous mold","That is the reverse direction: the mold form occurs at ambient temperature."],["It changes from a mold into a lichen","A lichen needs a photosynthetic partner and is not a growth form of a dimorphic fungus."],["It stops being eukaryotic","Temperature change does not alter the eukaryotic nature of fungi."]],"At 25°C they grow as molds; at 37°C they convert to pathogenic yeast forms.","Yet other forms are dimorphic; usually at ambient temperature (25°C) they grow as filamentous molds, but at body temperature (37°C) they convert to unicellular pathogenic yeast forms.");
+F('term','l1',2,"Fungi that can grow as a mold at ambient temperature and as a yeast at body temperature are called ______.",["dimorphic","dimorphic fungi"],"The term is dimorphic.","Yet other forms are dimorphic; usually at ambient temperature (25°C) they grow as filamentous molds, but at body temperature (37°C) they convert to unicellular pathogenic yeast forms.");
+X('match','l1',2,"Match each feature to its description.",[["Molds","Long, tangled filaments"],["Yeasts","Unicellular"],["Dimorphic fungi","Form changes with temperature"],["Plants","Autotrophic, with chlorophyll"]],"Molds are filamentous, yeasts unicellular, dimorphic fungi switch form, and plants are autotrophs with chlorophyll.",["A major group of fungi, the molds, which you have come to appreciate already from the chapter opener, grow as long, tangled filaments of cells that give rise to visible colonies.", "Another group, the yeasts, are unicellular organisms whose colonies on agar visually resemble bacterial colonies.", "Yet other forms are dimorphic; usually at ambient temperature (25°C) they grow as filamentous molds, but at body temperature (37°C) they convert to unicellular pathogenic yeast forms.", "Fungi are heterotrophic, while plants are autotrophic.", "Fungi lack chlorophyll, while plants have this pigment."]);
+
+// ---------- l2
+M('term','l2',1,"What is a thick mass of hyphae called?","Mycelium",[["Septum","A septum is a cross wall in a hypha."],["Sporangium","A sporangium is a sac in which spores develop."],["Ascus","An ascus is the structure in which ascospores form."]],"A thick mass of hyphae is a mycelium.","A thick mass of hyphae is called a mycelium (pl., mycelia).");
+F('term','l2',1,"The intertwined filaments that make up most fungi are called ______.",["hyphae","hypha"],"They are called hyphae (singular hypha).","With the notable exception of yeasts, fungi consist of masses of intertwined filaments called hyphae (sing., hypha).");
+T('l2',2,"Individual hyphae are usually large enough to be seen clearly without a microscope.",false,"Individual hyphae usually are visible only with a microscope.","The hyphae are the morphological unit of a filamentous fungus and individual hyphae usually are visible only with the aid of a microscope.");
+M('mcq','l2',2,"Which set lists organelles or features the chapter names for the eukaryotic fungal cell?","Mitochondria, endomembrane system, ribosomes and cytoskeleton",[["Chloroplasts, ribosomes and cellulose wall","Fungi lack chlorophyll and their walls contain chitin."],["Ribosomes only, with no nucleus","Fungi have one or more nuclei and a range of organelles."],["Flagella and chloroplasts in all species","Only chytrid reproductive cells are flagellated, and fungi lack chlorophyll."]],"Fungi are eukaryotes with nuclei and these organelles.","Being eukaryotic organisms, fungi have one or more nuclei as well as a range of organelles including mitochondria, an endomembrane system, ribosomes, and a cytoskeleton.");
+F('term','l2',2,"Chitin is a carbohydrate polymer of ______ units.",["acetylglucosamine","n-acetylglucosamine","acetyl glucosamine"],"Chitin is made of acetylglucosamine units.","Chitin is a carbohydrate polymer of acetylglucosamine units; that is, glucose molecules containing amino and acetyl groups.");
+M('mcq','l2',3,"Acetylglucosamine is described as glucose containing which groups?","Amino and acetyl groups",[["Phosphate and methyl groups","The chapter does not mention phosphate or methyl groups here."],["Amino groups only","Acetyl groups are also present."],["Carboxyl and sulfate groups","Neither group is mentioned."]],"The units are glucose molecules with amino and acetyl groups.","Chitin is a carbohydrate polymer of acetylglucosamine units; that is, glucose molecules containing amino and acetyl groups.");
+M('mcq','l2',2,"Why is the fungal cell wall important when internal water pressure is high?","Its rigidity and strength help the cell resist bursting",[["It pumps water out of the cell","The chapter describes strength, not pumping."],["It carries out photosynthesis","Fungi lack chlorophyll."],["It digests the water","Walls do not digest water."]],"Like a bacterial wall, it gives rigidity and strength against bursting.","The cell wall provides rigidity and strength, which, like the cell wall of bacterial cells, allows the cells to resist bursting due to high internal water pressure.");
+M('term','l2',1,"What are the hyphal cross walls that divide cytoplasm into separate cells?","Septa",[["Gills","Gills line the underside of a mushroom cap."],["Mycelia","A mycelium is a mass of hyphae."],["Conidia","Conidia are asexual spores."]],"Cross walls are called septa (singular septum).","In many species of fungi, hyphal cross walls, called septa (sing., septum), divide the cytoplasm into separate cells.");
+M('ident','l2',2,"Which organism is given as an example of a fungus with nonseptate filaments?","Rhizopus",[["Penicillium chrysogenum","It is cited as the producer of penicillin."],["Amanita muscaria","It is cited as a mushroom."],["Candida albicans","It is cited as a cause of thrush."]],"The common bread mold Rhizopus is nonseptate.","In other fungal species, such as the common bread mold Rhizopus, the filaments are nonseptate.");
+F('term','l2',3,"Hyphae containing many nuclei in a common cytoplasm are described as ______.",["coenocytic"],"Such hyphae are coenocytic.","In such examples, such hyphae are considered coenocytic, meaning they contain many nuclei in a common cytoplasm.");
+T('l2',3,"Septa completely seal fungal cells so that nuclei can never pass between them.",false,"Septa have a pore through which cytoplasm and nuclei can move.","Septa compartmentalize hyphae into separate cells, although the septa have a pore through which cytoplasm and nuclei can move.");
+M('term','l2',1,"Organisms that feed on dead or decaying organic matter are called:","Saprobes",[["Autotrophs","Autotrophs make their own food."],["Endophytes","Endophytes live within plants."],["Zygospores","A zygospore is a sexual structure."]],"Most fungi are saprobes.","Most are saprobes, feeding on dead or decaying organic matter.");
+T('l2',2,"Fungi share the role of decomposers with many bacterial species.",true,"Together with many bacteria, fungi recycle vast quantities of organic matter.","Together with many bacterial species, these fungi make up the decomposers (see Chapter 3), recycling vast quantities of organic matter.");
+
+// ---------- l3
+M('mcq','l3',1,"How do fungi acquire their nutrients?","By absorption",[["By photosynthesis","Fungi lack chlorophyll."],["By engulfing large particles","The chapter describes absorption after digestion outside the cell."],["By using flagella to filter water","Nutrient uptake is by absorption."]],"Fungi absorb nutrients as saprobes or pathogens.","Fungi acquire their nutrients through absorption, either as saprobes or pathogens.");
+O('l3',2,"Arrange the steps of fungal nutrition in order.",["Fungus secretes enzymes into the environment","Enzymes hydrolyze complex organic compounds","Simpler compounds such as glucose and amino acids form","The simple compounds are absorbed"],"Digestion happens outside the cell and absorption follows.",["Being mostly terrestrial organisms, the molds and yeasts secrete enzymes into the surrounding environment that break down (hydrolyze) complex organic compounds into simpler ones.", "As a result of this extracellular digestion, simpler compounds, like glucose and amino acids, can be absorbed."]);
+F('term','l3',2,"Breaking down complex compounds with secreted enzymes outside the cell is called ______ digestion.",["extracellular"],"It is extracellular digestion.","As a result of this extracellular digestion, simpler compounds, like glucose and amino acids, can be absorbed.");
+M('mcq','l3',2,"Where do mycelial fungi lengthen and branch?","At the hyphal tips",[["Only at the septa","Septa are cross walls, not the growth site described."],["Only inside fruiting bodies","Fruiting bodies form and release spores."],["At the centre of the nucleus","Nuclei divide by mitosis, but extension is at tips."]],"Growth involves lengthening and branching at the tips.","The nuclei divide by mitosis and growth of these mycelial fungi involves lengthening and branching of the hyphae at the hyphal tips.");
+T('l3',1,"The majority of fungi are aerobic.",true,"Most fungi are aerobic, with facultative yeasts a notable exception.","The majority of fungi are aerobic organisms, with the notable exception of the facultative yeasts, which can grow in either the presence of oxygen or under fermentation conditions (see Chapter 6).");
+M('term','l3',2,"Yeasts that can grow either with oxygen or under fermentation conditions are:","Facultative",[["Psychrophilic","Psychrophilic describes a preference for cold."],["Septate","Septate describes hyphae with cross walls."],["Coenocytic","Coenocytic describes many nuclei in a common cytoplasm."]],"These are facultative yeasts.","The majority of fungi are aerobic organisms, with the notable exception of the facultative yeasts, which can grow in either the presence of oxygen or under fermentation conditions (see Chapter 6).");
+M('mcq','l3',1,"At about what temperature do most fungi grow best?","23°C",[["5°C","5°C is the refrigerator temperature given for psychrophilic fungi."],["37°C","37°C is optimal for pathogenic fungi."],["60°C","The chapter does not give this as a growth temperature."]],"Most fungi grow best near room temperature, about 23°C.","Most fungi grow best at about 23°C, a temperature close to normal room temperature.");
+X('comp','l3',2,"Match each temperature item.",[["Most fungi","About 23°C"],["Pathogenic fungi","37°C"],["Psychrophilic fungi","Can grow at 5°C"]],"Most fungi prefer ~23°C, pathogens 37°C and psychrophiles grow at lower temperatures such as 5°C.",["Most fungi grow best at about 23°C, a temperature close to normal room temperature.", "Notable exceptions are the pathogenic fungi, which grow optimally at 37°C, which is body temperature.", "Psychrophilic fungi grow at still lower temperatures, such as the 5°C found in a normal refrigerator."]);
+F('term','l3',2,"Fungi that grow at cold temperatures, such as those in a refrigerator, are called ______.",["psychrophilic","psychrophiles","psychrophile"],"They are psychrophilic.","Psychrophilic fungi grow at still lower temperatures, such as the 5°C found in a normal refrigerator.");
+M('mcq','l3',1,"Which pH range suits many fungi?","pH 5 to 6",[["pH 1 to 2","This is far more acidic than the range given."],["pH 8 to 9","This is alkaline."],["pH 10 to 11","This is strongly alkaline."]],"Many fungi thrive in mildly acidic conditions.","Many fungi thrive under mildly acidic conditions at a pH between 5 and 6.");
+M('mcq','l3',3,"A lawn on acidic soil has a fungal turf disease. According to the chapter, what is added to neutralize the soil?","Lime (calcium carbonate)",[["Glucose","High sugar favours fungal growth."],["Potato dextrose agar","That is a laboratory growth medium."],["Penicillin","The chapter does not use it to neutralize soil."]],"Lime neutralizes acidic soil.","Acidic soil therefore may favor fungal turf diseases, in which case lime (calcium carbonate) is added to neutralize the soil.");
+M('mcq','l3',2,"Which list contains foods in which mold contamination is common because they are acidic?","Sour cream, citrus fruits and yogurt",[["Table salt, oil and water","None of these is mentioned."],["Only meat and eggs","The chapter does not name these."],["Only dry flour and sugar crystals","The chapter names acidic foods such as sour cream and citrus fruits."]],"Sour cream, citrus fruits, yogurt and most vegetables are listed.","Mold contamination also is common in acidic foods such as sour cream, citrus fruits, yogurt, and most vegetables.");
+M('ident','l3',2,"Which mold grows in the milk curds of blue (Roquefort) cheese?","Penicillium roquefortii",[["Penicillium chrysogenum","This is the mold that produces penicillin."],["Aspergillus flavus","This produces aflatoxin."],["Rhizopus","This is the common bread mold."]],"The chapter names P. roquefortii.","Blue (Roquefort) cheese, for example, consists of milk curds in which the mold Penicillium roquefortii is growing.");
+F('fill','l3',2,"Sabouraud ______ agar and potato dextrose agar are laboratory media for fungi.",["dextrose","glucose","dextrose (glucose)"],"Both media contain extra glucose (dextrose).","Normally, high concentrations of sugar are conducive to growth, and laboratory media for fungi usually contain extra glucose; examples include Sabouraud dextrose (glucose) agar and potato dextrose agar.");
+T('l3',2,"High concentrations of sugar normally inhibit fungal growth.",false,"High sugar concentrations are normally conducive to growth.","Normally, high concentrations of sugar are conducive to growth, and laboratory media for fungi usually contain extra glucose; examples include Sabouraud dextrose (glucose) agar and potato dextrose agar.");
+M('exp','l3',3,"What reasoning explains why laboratory media for fungi usually contain extra glucose?","High sugar concentrations are normally conducive to fungal growth",[["Glucose prevents all fungi from growing","The aim of the medium is to support growth."],["Glucose raises the pH to 10","The chapter says nothing of this."],["Fungi cannot absorb glucose","Glucose is listed as a compound fungi absorb."]],"Media are enriched with sugar because it favours growth.","Normally, high concentrations of sugar are conducive to growth, and laboratory media for fungi usually contain extra glucose; examples include Sabouraud dextrose (glucose) agar and potato dextrose agar.");
+
+// ---------- l4
+M('term','l4',1,"A mutually beneficial symbiotic association is called:","Mutualism",[["Sporulation","Sporulation is spore formation."],["Fragmentation","Fragmentation yields arthrospores."],["Meiosis","Meiosis halves the chromosome number."]],"The association is mutualism.","Many fungi also live in a mutually beneficial relationship with other species in nature through a symbiotic association called mutualism (see Chapter 3).");
+F('term','l4',1,"Fungi that live harmoniously with plant roots are called ______.",["mycorrhizae","mycorrhiza","mycorrhizas"],"They are mycorrhizae (rhiza = root).","Fungi called mycorrhizae (rhiza = \"root\") live harmoniously with plants where the hyphae of these fungi invade or envelop the roots of plants.");
+M('mcq','l4',2,"What do mycorrhizae give the plant in return for carbohydrates?","Essential minerals and water, acting as a second root system",[["Chlorophyll","Fungi lack chlorophyll."],["Cellulose walls","Fungi do not supply plant walls."],["Aflatoxin","Aflatoxin is a toxin."]],"They act as a second root system.","These mycorrhizae consume some of the carbohydrates produced by the plants, but in return act as a second root system, contributing essential minerals and water to promote plant growth.");
+M('disc','l4',2,"What percentage of examined plant species have mycorrhizae living in and around their roots?","95%",[["37%","37% is the share given for Basidiomycota."],["75%","75% is the share given for Ascomycota."],["50%","This figure is not given."]],"The chapter reports 95% of examined plant species.","In fact, these beneficial fungi live in and around the roots of 95% of examined plant species.");
+M('disc','l4',2,"In which environments does the chapter say mycorrhizae have been found?","Salt marshes, deserts and pine forests",[["Only refrigerators and cheese","These relate to temperature and food examples."],["Only tropical rivers","Rivers are not mentioned."],["Only laboratory agar","Agar relates to laboratory growth."]],"They occur in these three habitats.","Mycorrhizae have been found in plants from salt marshes, deserts, and pine forests.");
+M('ident','l4',2,"Identify: fungi living and growing entirely within plants, especially leaf tissue, without causing disease.","Fungal endophytes",[["Rust fungi","Rusts are plant pathogens."],["Smut fungi","Smuts are plant pathogens."],["Chytrids","Chytrids are predominantly aquatic."]],"These are endophytes.","Besides the mycorrhizae, most plants examined also contain fungal endophytes, which are fungi living and growing entirely within plants, especially leaf tissue.");
+T('l4',2,"Fungal endophytes cause disease in the plants they inhabit, according to the chapter.",false,"They do not cause disease; they provide growth opportunities.","They do not cause disease but, rather like mycorrhizae, they provide better or new growth opportunities for the plant.");
+X('comp','l4',2,"Match each item to the correct description.",[["Mycorrhizae","Invade or envelop plant roots"],["Endophytes","Live entirely within plants, especially leaves"],["Mutualism","Mutually beneficial symbiosis"]],"Mycorrhizae associate with roots, endophytes live within plants, and mutualism benefits both partners.",["Fungi called mycorrhizae (rhiza = \"root\") live harmoniously with plants where the hyphae of these fungi invade or envelop the roots of plants.", "Besides the mycorrhizae, most plants examined also contain fungal endophytes, which are fungi living and growing entirely within plants, especially leaf tissue.", "Many fungi also live in a mutually beneficial relationship with other species in nature through a symbiotic association called mutualism (see Chapter 3)."]);
+
+// ---------- l5
+M('term','l5',1,"What is the process of spore formation called?","Sporulation",[["Germination","Germination is when a spore begins to grow."],["Meiosis","Meiosis halves the chromosome number."],["Hydrolysis","Hydrolysis breaks down compounds."]],"Sporulation is spore formation.","Sporulation is the process of spore formation.");
+F('term','l5',2,"Spores are usually formed in and released from structures called ______ bodies.",["fruiting"],"They are fruiting bodies.","It usually occurs in structures called fruiting bodies, which represent the part of a fungus in which spores are formed and from which they are released.");
+T('l5',2,"Asexual spores produced by mitotic divisions are genetically identical.",true,"Mitosis yields genetically identical spores.","As a result of mitotic divisions, thousands of spores are produced, all genetically identical.");
+M('term','l5',1,"Spores that develop within sacs called sporangia are:","Sporangiospores",[["Conidia","Conidia are unprotected and borne on conidiophores."],["Arthrospores","Arthrospores arise by fragmentation."],["Basidiospores","Basidiospores are sexual spores from basidia."]],"Spores in sporangia are sporangiospores.","Appropriately, the spores are called sporangiospores.");
+M('ident','l5',2,"Identify the unprotected, dust-like asexual spores formed on conidiophores.","Conidia",[["Sporangiospores","These are enclosed in sporangia."],["Ascospores","Ascospores are sexual spores inside asci."],["Zygospores","A zygospore results from sexual fusion."]],"They are conidia (conidio = dust).","These unprotected, dust-like spores are known as conidia (sing., conidium; conidio = \"dust\").");
+M('term','l5',3,"In the word “sporangium”, the root angio means:","Vessel",[["Dust","Dust is the meaning given for conidio."],["Bud","Bud is the meaning given for blasto."],["Joint","Joint is the meaning given for arthro."]],"angio = vessel.","Many asexual spores develop within sacs or vessels called sporangia (sing., sporangium; angio = \"vessel\").");
+X('term','l5',3,"Match each word root with its meaning.",[["angio","vessel"],["conidio","dust"],["arthro","joint"],["blasto","bud"]],"These meanings are given alongside each spore type.",["Many asexual spores develop within sacs or vessels called sporangia (sing., sporangium; angio = \"vessel\").", "These unprotected, dust-like spores are known as conidia (sing., conidium; conidio = \"dust\").", "In yet other fungi, spores may form simply by fragmentation of the hyphae yielding arthrospores (arthro = \"joint\").", "In this process, the cell becomes swollen at one edge, and a new cell called a blastospore (blasto = \"bud\") develops (buds) from the parent cell."]);
+M('mcq','l5',2,"How do arthrospores form?","By fragmentation of hyphae",[["Inside sporangia","That produces sporangiospores."],["Inside an ascus","That produces ascospores."],["On gills","Basidia on gills produce basidiospores."]],"Hyphal fragmentation yields arthrospores.","In yet other fungi, spores may form simply by fragmentation of the hyphae yielding arthrospores (arthro = \"joint\").");
+M('ident','l5',2,"Which fungi are said to multiply by forming arthrospores?","The fungi that cause athlete's foot",[["Baker's yeast","Yeasts commonly reproduce by budding."],["The edible morel","Morels are ascomycetes; this method is not linked to them."],["Puffballs","Puffballs release spores from macroscopic structures."]],"Athlete's foot fungi multiply this way.","The fungi that cause athlete's foot multiply in this manner.");
+O('l5',2,"Arrange the stages of budding in a yeast.",["The cell swells at one edge","A blastospore develops from the parent cell","The spore breaks free","It lives independently while the parent can keep budding"],"Swelling, bud development and release occur in that order.",["In this process, the cell becomes swollen at one edge, and a new cell called a blastospore (blasto = \"bud\") develops (buds) from the parent cell.", "Eventually, the spore breaks free to live independently.", "The parent cell can continue to produce additional blastospores."]);
+F('term','l5',2,"The new cell that develops from a parent yeast cell during budding is a ______.",["blastospore"],"It is a blastospore.","In this process, the cell becomes swollen at one edge, and a new cell called a blastospore (blasto = \"bud\") develops (buds) from the parent cell.");
+T('l5',2,"After producing one blastospore, a parent yeast cell can no longer bud.",false,"The parent can continue to produce additional blastospores.","The parent cell can continue to produce additional blastospores.");
+O('l5',3,"Order the events from spore release to mycelium formation.",["Spore leaves the fruiting body","Spore lands in an appropriate environment","Spore germinates to give a new hypha","Continued growth forms a mycelium"],"Germination follows landing in a suitable place, and continued growth forms the mycelium.",["Once free of the fruiting body, spores landing in an appropriate environment have the capability of germinating to reproduce new unicellular yeast cells or a new hypha.", "Continued growth will eventually form a mycelium."]);
+X('comp','l5',2,"Match each asexual spore type to its origin.",[["Sporangiospore","Within a sporangium"],["Conidium","On a conidiophore"],["Arthrospore","Hyphal fragmentation"],["Blastospore","Budding"]],"Each spore type has its own mode of formation.",["Appropriately, the spores are called sporangiospores.", "Many asexual spores develop within sacs or vessels called sporangia (sing., sporangium; angio = \"vessel\").", "Other fungi produce spores on supportive structures called conidiophores.", "In yet other fungi, spores may form simply by fragmentation of the hyphae yielding arthrospores (arthro = \"joint\").", "Many yeasts reproduce asexually by budding."]);
+
+// ---------- l6
+M('term','l6',2,"A fusion cell with genetically dissimilar nuclei in a common cytoplasm is a:","Heterokaryon",[["Blastospore","A blastospore is an asexual bud."],["Septum","A septum is a cross wall."],["Conidium","A conidium is an asexual spore."]],"It is a heterokaryon (hetero = different; karyo = nucleus).","Because the nuclei are genetically different in each mating type, the fusion cell represents a heterokaryon (hetero = \"different\"; karyo = \"nucleus\"); that is, a cell with genetically dissimilar nuclei existing for some length of time in a common cytoplasm.");
+O('l6',2,"Arrange the stages of fungal sexual reproduction.",["Opposite mating types come together and fuse","A heterokaryon exists for some time","Nuclei fuse to form a diploid cell","Meiosis restores the haploid condition"],"Cell fusion, heterokaryon, nuclear fusion, then meiosis.",["In this process, opposite mating types come together and fuse.", "Because the nuclei are genetically different in each mating type, the fusion cell represents a heterokaryon (hetero = \"different\"; karyo = \"nucleus\"); that is, a cell with genetically dissimilar nuclei existing for some length of time in a common cytoplasm.", "Eventually the nuclei fuse and a diploid cell is formed.", "The chromosome number soon is halved by meiosis, returning the cell or organism to a haploid condition."]);
+M('mcq','l6',2,"Which process halves the chromosome number after the diploid cell forms?","Meiosis",[["Mitosis","Mitosis produces genetically identical nuclei without halving."],["Budding","Budding is asexual reproduction."],["Hydrolysis","Hydrolysis digests compounds."]],"Meiosis returns the cell to the haploid condition.","The chromosome number soon is halved by meiosis, returning the cell or organism to a haploid condition.");
+F('fill','l6',2,"When the two nuclei of a heterokaryon fuse, a ______ cell is formed.",["diploid"],"Nuclear fusion produces a diploid cell.","Eventually the nuclei fuse and a diploid cell is formed.");
+M('mcq','l6',1,"Which is perhaps the most recognized spore-producing fruiting body?","The mushroom",[["The septum","A septum is a cross wall."],["The hyphal tip","Tips are where hyphae grow."],["The agar plate","Agar is a laboratory medium."]],"The mushroom is the familiar example.","Perhaps the most recognized fruiting body from which spores are produced is the mushroom.");
+M('exp','l6',2,"Why does the chapter consider sexual reproduction advantageous?","It allows new genetic forms, possibly better adapted, to evolve",[["It always produces identical offspring","Identical offspring result from mitotic asexual reproduction."],["It removes the need for nutrients","Fungi still need nutrients."],["It prevents any genetic change","Sex creates opportunity for new forms."]],"New genetic combinations may be better adapted than the parents.","Sexual reproduction is advantageous because it provides an opportunity for the evolution of new genetic forms better adapted to the environment than the parent forms.");
+M('exp','l6',3,"A fungal population becomes resistant to a fungicide. Which explanation matches the chapter's example?","Chromosomal changes during sexual reproduction",[["Genetically identical conidia produced by mitosis","These are all identical to the parent."],["Extracellular digestion of glucose","This is a nutrition process."],["Growth at 5°C","This relates to psychrophiles."]],"The chapter links resistance to chromosomal changes in sexual reproduction.","For example, a fungus may become resistant to fungicides as a result of chromosomal changes during sexual reproduction.");
+T('l6',3,"Mating types may be separate mycelia of the same fungus or separate hyphae of the same mycelium.",true,"This is the chapter's definition of mating types.","Mating types: separate mycelia of the same fungus or separate hyphae of the same mycelium.");
+
+// ---------- l7
+M('mcq','l7',2,"What determines which of the five phyla a fungus is placed in?","Its mode of sexual reproduction",[["Its colour","Colour is not the stated criterion."],["Its optimum pH","pH affects growth, not the stated classification."],["The size of its colony","Colony size is not the criterion."]],"Phyla are based on sexual reproduction.","A fungus can be cataloged into one of five phyla, depending on its mode of sexual reproduction.");
+M('comp','l7',2,"Which of the following is NOT one of the five phyla?","Mitosporic fungi",[["Chytridiomycota","This is one of the five phyla."],["Glomeromycota","This is one of the five phyla."],["Zygomycota","This is one of the five phyla."]],"Mitosporic fungi form an informal group.","If the fungus lacks a recognized sexual cycle, it is placed into an informal group called the mitosporic fungi.");
+F('fill','l7',1,"The oldest known fungi are related to certain members of the Chytridiomycota, commonly called ______.",["chytrids","chytrid"],"They are chytrids.","The oldest known fungi are related to certain members of the Chytridiomycota, commonly called chytrids.");
+M('disc','l7',2,"Which feature of chytrids is found in no other fungi?","Motile flagellated cells",[["Chitin in the cell wall","Other fungi also have chitin."],["Absorption of nutrients","Fungi generally absorb nutrients."],["Being eukaryotic","All fungi are eukaryotic."]],"Only chytrids among fungi have motile flagellate cells.","No other fungi have motile flagellate cells, suggesting the other fungi lost this trait at some point in their evolutionary history.");
+M('exp','l7',3,"Chytrids are predominantly aquatic. What conclusion about origins does the chapter draw?","Fungi originated in water along with plants and animals",[["Fungi originated in deserts","The evidence points to water."],["Fungi evolved from plants on land","The chapter does not say this."],["Fungi have no relationship to water","The aquatic habit is the evidence for a water origin."]],"The aquatic habit of chytrids indicates a water origin.","This means the fungi originated in the water along with plants and animals.");
+M('exp','l7',3,"What does the absence of flagellated cells in other fungi suggest?","Other fungi lost this trait during evolution",[["Chytrids are not fungi","Chytrids share fungal features such as chitin walls."],["Other fungi will all become aquatic","No such prediction is made."],["Flagella are made of chitin","The chapter does not say this."]],"The inference is evolutionary loss of the trait.","No other fungi have motile flagellate cells, suggesting the other fungi lost this trait at some point in their evolutionary history.");
+T('l7',1,"Chytrids are predominantly terrestrial organisms.",false,"They are predominantly aquatic.","First, chytrids are predominantly aquatic, and not terrestrial, organisms.");
+M('disc','l7',2,"Which structural feature do chytrids share with other fungi?","Chitin strengthening the cell wall",[["Cellulose walls typical of plants","The chapter attributes cellulose to plant walls."],["Chlorophyll","Fungi lack chlorophyll."],["Gills","Gills are found in many mushrooms."]],"Like other fungi they have chitin walls.","Finally, like other fungi, chytrids have chitin strengthening their cell walls.");
+
+X('comp','l7',3,"Match each phylum or group to its hallmark.",[["Chytridiomycota","Flagellated reproductive cells"],["Glomeromycota","Mycorrhizae in most land plants"],["Zygomycota","Zygospore"],["Ascomycota","Ascus"],["Basidiomycota","Basidium"]],"Each phylum has a characteristic feature.","These phyla are the Chytridiomycota, Glomeromycota, Zygomycota, Ascomycota, and the Basidiomycota.");
+
+// ---------- l8
+M('mcq','l8',2,"The Glomeromycota exist within the roots of what share of the world's land plants?","More than 80 percent",[["About 37 percent","37% refers to Basidiomycota."],["Less than 10 percent","This is far lower than stated."],["Exactly 50 percent","This is not the stated figure."]],"More than 80% of land plants host them.","These fungi represent a group of mycorrhizae that exist within the roots of more than 80 percent of the world's land plants.");
+F('fill','l8',2,"Glomeromycota help plants by providing essential ______ and other micronutrients.",["phosphate","phosphates"],"They supply phosphate.","They do not kill the plants but rather interact mutualistically by providing essential phosphate and other micronutrients.");
+M('disc','l8',2,"Which phylum forms what some consider the most extensive symbiosis on Earth?","Glomeromycota",[["Chytridiomycota","Chytrids are noted for aquatic life and flagella."],["Zygomycota","Zygomycetes include bread molds."],["Basidiomycota","These are club fungi."]],"The statement refers to the Glomeromycota.","The Glomeromycota form what some consider the most extensive symbiosis on Earth.");
+M('comp','l8',2,"Which describes the hyphae of zygomycetes?","Nonseptate",[["Septate with pores","Zygomycetes have nonseptate hyphae."],["Absent, because all are yeasts","They grow as mycelia."],["Flagellated","Hyphae are not described as flagellated."]],"Zygomycetes grow as mycelia with nonseptate hyphae.","The zygomycetes have chitinous cell walls and grow as mycelia with nonseptate hyphae.");
+M('term','l8',2,"What unique structure forms when opposite mating types of a zygomycete fuse?","Zygospore",[["Ascospore","Ascospores form in asci."],["Basidiospore","Basidiospores form on basidia."],["Arthrospore","Arthrospores form by fragmentation."]],"A heterokaryotic, diploid zygospore forms.","During sexual reproduction, sexually opposite mating types fuse, forming a unique, heterokaryotic, diploid zygospore.");
+M('ident','l8',1,"Fast-growing bread molds are familiar members of which phylum?","Zygomycota",[["Ascomycota","Ascomycota are the sac fungi."],["Basidiomycota","Basidiomycota are the club fungi."],["Chytridiomycota","Chytrids are mostly aquatic."]],"Bread molds are zygomycetes.","Familiar representatives include fast-growing bread molds and other molds typically growing on spoiled fruits with high sugar content or on acidic vegetables.");
+
+// ---------- l9
+M('term','l9',1,"Ascomycetes are commonly known as:","Sac fungi",[["Club fungi","Basidiomycetes are club fungi."],["Chytrids","Chytrids belong to Chytridiomycota."],["Rust fungi","Rusts are Basidiomycota."]],"asco = sac.","Members of phylum Ascomycota (asco = \"sac\") or sac fungi, commonly are called the ascomycetes.");
+M('mcq','l9',2,"About what percentage of all known fungi are ascomycetes, according to the chapter?","75 percent",[["37 percent","37% is given for Basidiomycota."],["95 percent","95% refers to plants with mycorrhizae."],["5 percent","This is not the stated figure."]],"They account for about 75%.","They are very diverse, account for about 75 percent of all known fungi.");
+X('disc','l9',2,"Match each ascomycete to its importance.",[["Saccharomyces cerevisiae","Baker's yeast"],["Morchella esculentum","Edible morel"],["Penicillium chrysogenum","Produces penicillin"],["Candida albicans","Thrush and vaginitis"]],"These examples are listed for the Ascomycota.",["The phylum contains many common and useful fungi, including Saccharomyces cerevisiae (Baker's yeast), Morchella esculentum (the edible morel), and Penicillium chrysogenum (the mold that produces penicillin).", "and Candida albicans, cause of thrush, diaper rash, and vaginitis."]);
+M('disc','l9',1,"Which mold is named as the producer of penicillin?","Penicillium chrysogenum",[["Penicillium roquefortii","This is the mold of Roquefort cheese."],["Aspergillus flavus","This produces aflatoxin."],["Cryphonectria parasitica","This killed chestnut trees."]],"P. chrysogenum is the penicillin mold named.","The phylum contains many common and useful fungi, including Saccharomyces cerevisiae (Baker's yeast), Morchella esculentum (the edible morel), and Penicillium chrysogenum (the mold that produces penicillin).");
+M('disc','l9',2,"What is notable about aflatoxin?","It is a toxin and the most potent known natural carcinogen",[["It is an antibiotic that cures thrush","Aflatoxin is harmful."],["It is the main carbohydrate of fungal walls","That is chitin."],["It is a growth medium","Media include Sabouraud dextrose agar."]],"Aflatoxin is toxic and carcinogenic.","Aspergillus flavus produces aflatoxin, a fungal contaminant of nuts and stored grain that is both a toxin and the most potent known natural carcinogen;");
+M('ident','l9',2,"Which foods does the chapter say aflatoxin contaminates?","Nuts and stored grain",[["Blue cheese only","Blue cheese is linked to P. roquefortii."],["Citrus juice only","Citrus is mentioned for mold contamination generally."],["Refrigerated meat","This is not mentioned."]],"It contaminates nuts and stored grain.","Aspergillus flavus produces aflatoxin, a fungal contaminant of nuts and stored grain that is both a toxin and the most potent known natural carcinogen;");
+F('disc','l9',2,"Cryphonectria parasitica was responsible for the death of ______ billion chestnut trees in the eastern United States.",["4","four"],"The figure is 4 billion.","Cryphonectria parasitica, responsible for the death of 4 billion chestnut trees in the eastern United States;");
+M('ident','l9',1,"Which organism causes thrush, diaper rash and vaginitis?","Candida albicans",[["Saccharomyces cerevisiae","This is baker's yeast."],["Aspergillus flavus","This produces aflatoxin."],["Amanita muscaria","This is a mushroom."]],"C. albicans causes these conditions.","and Candida albicans, cause of thrush, diaper rash, and vaginitis.");
+F('fill','l9',2,"Each ascus contains ______ haploid ascospores.",["eight","8"],"Eight haploid ascospores form in an ascus.","Ascospores are formed within a reproductive structure called an ascus (pl. asci), within which eight haploid ascospores form.");
+M('comp','l9',2,"Which pairing for ascomycete spores is correct?","Conidia: asexual; ascospores: sexual",[["Conidia: sexual; ascospores: asexual","This is reversed."],["Both are sexual","Conidia are formed asexually."],["Both are asexual","Ascospores are formed sexually."]],"Ascomycetes form conidia asexually and ascospores sexually.","As a group, the ascomycetes have the ability to form conidia through asexual reproduction or ascospores through sexual reproduction.");
+M('term','l9',2,"A mutualistic association between a fungus and a photosynthetic organism is a:","Lichen",[["Mycelium","A mycelium is a mass of hyphae."],["Sporangium","A sporangium is a spore sac."],["Endophyte","Endophytes are fungi living within plants."]],"This is a lichen.","A lichen is a mutualistic association between a fungus and a photosynthetic organism such as a cyanobacterium or green alga.");
+M('mcq','l9',3,"In a lichen cross section, what permits the passage of nutrients, fluids and gases?","Loosely woven fungi at the center",[["The tightly coiled hyphae of the surfaces","These enclose the algal cells."],["The ascocarp","This is a fruiting body."],["Septa","Septa are cross walls within hyphae."]],"The loose central fungal layer allows passage.","Loosely woven fungi at the center of the lichen permit the passage of nutrients, fluids, and gases.");
+M('term','l9',3,"What are the airborne clumps of algae and fungus that propagate a lichen?","Soredia",[["Basidia","Basidia produce basidiospores."],["Sporangia","Sporangia hold sporangiospores."],["Septa","Septa are cross walls."]],"They are called soredia.","Airborne clumps of algae and fungus called soredia are dispersed from the ascocarp to propagate the lichen.");
+T('l9',2,"Ascomycetes are the most frequent fungal partner in lichens.",true,"The chapter states this directly.","Ascomycetes also are the most frequent fungal partner in lichens.");
+
+// ---------- l10
+M('term','l10',1,"Basidiomycetes are commonly known as:","Club fungi",[["Sac fungi","Ascomycetes are sac fungi."],["Bread molds","Bread molds are zygomycetes."],["Chytrids","Chytrids are in a different phylum."]],"They are the club fungi.","Members of the phylum Basidiomycota, commonly known as basidiomycetes, are club fungi.");
+M('mcq','l10',2,"About how many identified species are in the Basidiomycota?","30,000",[["3,000","This is ten times too small."],["300,000","This is ten times too large."],["4 billion","4 billion refers to chestnut trees killed."]],"About 30,000 species are identified.","The Basidiomycota contains about 30,000 identified species, representing 37 percent of the known species of true fungi.");
+F('fill','l10',3,"The Basidiomycota represent ______ percent of the known species of true fungi.",["37","thirty-seven","thirty seven"],"The figure given is 37%.","The Basidiomycota contains about 30,000 identified species, representing 37 percent of the known species of true fungi.");
+M('ident','l10',1,"Which structures release spores in what appears like a puff of smoke?","Puffballs",[["Asci","Asci hold eight ascospores."],["Lichens","Lichens spread by soredia."],["Zygospores","A zygospore is a sexual structure of zygomycetes."]],"Puffballs release clouds of spores.","These include (A) the mushrooms, such as this species of Amanita muscaria, and (B) the puffballs, which release spores in what appears like a puff of smoke (arrow).");
+M('comp','l10',2,"Which describes a rust infection?","Orange-red colour on the infected plant",[["Sooty black masses of spores","This describes smuts."],["Blue veins in milk curds","This describes blue cheese."],["White patches called thrush","Thrush is caused by Candida albicans."]],"Rusts are named for their orange-red colour.","Rust fungi are so named because of the rusty, orange-red color of the infected plant, while smut fungi are characterized by sooty black masses of spores forming on leaves and other plant parts.");
+M('ident','l10',2,"Identify the plant pathogens characterized by sooty black masses of spores.","Smuts",[["Rusts","Rusts are orange-red."],["Endophytes","Endophytes do not cause disease."],["Mycorrhizae","Mycorrhizae are beneficial."]],"Smut fungi form black spore masses.","Rust fungi are so named because of the rusty, orange-red color of the infected plant, while smut fungi are characterized by sooty black masses of spores forming on leaves and other plant parts.");
+M('term','l10',2,"On which club-shaped structures are basidiospores produced?","Basidia",[["Asci","Asci are the sacs of ascomycetes."],["Conidiophores","These bear asexual conidia."],["Sporangia","These hold asexual sporangiospores."]],"Basidiospores are produced within basidia.","In many mushrooms, the underside of the cap is lined with \"gills\" on which club-shaped basidia (sing., basidium; basidium = \"small pedestal\") are formed.");
+F('term','l10',3,"The word basidium means “small ______”.",["pedestal"],"basidium = small pedestal.","In many mushrooms, the underside of the cap is lined with \"gills\" on which club-shaped basidia (sing., basidium; basidium = \"small pedestal\") are formed.");
+O('l10',2,"Trace the location of basidiospore production from largest to smallest structure.",["Mushroom","Cap","Gills on the underside","Basidium","Basidiospore"],"Mushroom → cap → gills → basidia → basidiospores.",["In many mushrooms, the underside of the cap is lined with \"gills\" on which club-shaped basidia (sing., basidium; basidium = \"small pedestal\") are formed.", "Within these basidia, the haploid, sexual spores, called basidiospores, are produced."]);
+T('l10',2,"Basidiospores are diploid, asexual spores.",false,"They are haploid, sexual spores.","Within these basidia, the haploid, sexual spores, called basidiospores, are produced.");
+T('l10',3,"All Basidiomycota are multicellular, sexual and terrestrial.",false,"They are unicellular or multicellular, sexual or asexual, and terrestrial or aquatic.","The Basidiomycota are unicellular or multicellular, sexual or asexual, and terrestrial or aquatic.");
+// ---------- l11
+M('term','l11',1,"Fungi that lack a known sexual cycle are called:","Mitosporic fungi",[["Dimorphic fungi","Dimorphic refers to two growth forms."],["Club fungi","Club fungi are Basidiomycota."],["Psychrophilic fungi","These prefer cold."]],"They are the mitosporic fungi.","Certain fungi lack a known sexual cycle of reproduction; consequently, they are labeled with the term mitosporic fungi because the asexual spores are the product of mitosis.");
+M('exp','l11',2,"Why does the name “mitosporic” suit these fungi?","Their asexual spores are the product of mitosis",[["Their spores are produced by meiosis in asci","That describes sexual reproduction in ascomycetes."],["They contain only mitochondria","The name refers to mitosis."],["They live only in mites","The chapter says nothing of this."]],"The name refers to mitotically produced spores.","Certain fungi lack a known sexual cycle of reproduction; consequently, they are labeled with the term mitosporic fungi because the asexual spores are the product of mitosis.");
+M('mcq','l11',2,"Which set lists ways mitosporic fungi usually reproduce?","Asexual spores, budding or fragmentation",[["Zygospores, asci or basidia","These are sexual structures."],["Meiosis only","They lack a known sexual cycle."],["Seeds and pollen","Fungi do not form these."]],"These fungi reproduce asexually.","These fungi usually reproduce by asexual spores, budding, or fragmentation, where the hyphal segments are commonly blown about with dust or deposited on environmental surfaces.");
+M('ident','l11',1,"Where are fragments of the athlete's foot fungus sometimes left?","On towels and shower room floors",[["Inside asci","Asci contain ascospores."],["In pine forest roots","This relates to mycorrhizae."],["In Roquefort curds","That is Penicillium roquefortii."]],"Fragments are left on these surfaces.","For example, fragments of the athlete's foot fungus are sometimes left on towels and shower room floors.");
+T('l11',2,"Some mitosporic fungi are pathogenic for humans.",true,"A few mitosporic fungi are human pathogens.","Among the mitosporic fungi a few are pathogenic for humans.");
+
+QB.forEach((q,i)=>q.id='q'+(i+1));
+
+// Hand-drawn SVG diagrams. Colours come from CSS variables so they work in light and dark mode.
+const S=(w,h,label,body)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg" style="max-width:${w}px"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink2)"/></marker></defs>${body}</svg>`;
+const tx=(x,y,t,c='',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${t}</text>`;
+const arrow=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink2)" stroke-width="2" marker-end="url(#ar)"/>`;
+const box=(x,y,w,h,lines,k=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="var(--f${k})" stroke="var(--c${k})" stroke-width="1.5"/>`+lines.map((l,i)=>tx(x+w/2,y+h/2+5+(i-(lines.length-1)/2)*17,l,i?'small':'bold')).join('');
+const flow=(steps,label)=>{const w=640,bw=420;let b='';steps.forEach((s,i)=>{const y=10+i*78;b+=box((w-bw)/2,y,bw,52,s,i%4+1);if(i<steps.length-1)b+=arrow(w/2,y+53,w/2,y+76)});return S(w,steps.length*78,label,b)};
+const circ=(x,y,r,k)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--f${k})" stroke="var(--c${k})" stroke-width="2"/>`;
+const dot=(x,y,r,k)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--c${k})"/>`;
+const tube=(d,k=1,w=34)=>`<path d="${d}" fill="none" stroke="var(--c${k})" stroke-width="${w+4}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="var(--f${k})" stroke-width="${w}" stroke-linecap="round"/>`;
+
+const SVG={
+dimorph:()=>S(640,190,'Dimorphism: mold at 25 degrees, yeast at 37 degrees',
+ tube('M50 100H200',1,14)+tube('M95 100L130 55',1,14)+tube('M150 100L185 145',1,14)+tx(120,175,'Mold (filamentous) · 25°C','bold')+
+ arrow(240,80,390,80)+tx(315,68,'warmer: body temperature','small')+arrow(390,120,240,120)+tx(315,142,'cooler: ambient','small')+
+ circ(480,85,30,3)+circ(525,110,22,3)+circ(468,130,15,3)+tx(500,175,'Yeast (pathogenic) · 37°C','bold')),
+cell:()=>S(640,250,'Fungal cell with wall, nuclei, mitochondria, endomembrane system, ribosomes and cytoskeleton',
+ `<rect x="150" y="45" width="340" height="160" rx="75" fill="var(--f4)" stroke="var(--c4)" stroke-width="10"/>`+
+ circ(250,110,30,1)+dot(250,110,9,1)+circ(385,150,22,1)+dot(385,150,7,1)+
+ `<ellipse cx="380" cy="90" rx="34" ry="15" fill="var(--f2)" stroke="var(--c2)" stroke-width="2"/><path d="M355 90q8-12 16 0t16 0t16 0" fill="none" stroke="var(--c2)" stroke-width="2"/>`+
+ `<path d="M200 150q30-14 60 0t60 0M205 164q30-14 60 0t60 0" fill="none" stroke="var(--c3)" stroke-width="4"/>`+
+ [[310,70],[325,120],[300,185],[440,120],[190,100],[340,150]].map(p=>dot(p[0],p[1],3.5,5)).join('')+
+ `<path d="M175 130L460 75M200 185L455 140" stroke="var(--ink2)" stroke-dasharray="3 5"/>`+
+ [[250,90,120,25,'Nucleus'],[380,80,510,30,'Mitochondrion'],[230,158,90,215,'Endomembrane system'],[440,120,560,120,'Ribosomes'],[430,145,540,205,'Cytoskeleton'],[320,45,320,20,'Cell wall (chitin)']].map(a=>`<line x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" stroke="var(--ink2)"/>`+`<rect x="${a[2]-6-a[4].length*3.6}" y="${a[3]-13}" width="${a[4].length*7.2+12}" height="19" rx="5" fill="var(--card)"/>`+tx(a[2],a[3]+1,a[4],'small')).join('')),
+chitin:()=>{let b='';for(let i=0;i<4;i++){const x=60+i*145;b+=`<polygon points="${x},70 ${x+25},40 ${x+75},40 ${x+100},70 ${x+75},100 ${x+25},100" fill="var(--f1)" stroke="var(--c1)" stroke-width="2"/>`+tx(x+50,66,'Glucose','bold')+tx(x+50,84,'unit','small')+`<line x1="${x+50}" y1="100" x2="${x+50}" y2="125" stroke="var(--ink2)"/>`+box(x+8,125,84,44,['amino +','acetyl'],3);if(i<3)b+=`<line x1="${x+100}" y1="70" x2="${x+145}" y2="70" stroke="var(--ink2)" stroke-width="3"/>`}return S(640,200,'Chitin as repeating acetylglucosamine units',b+tx(320,192,'Acetylglucosamine repeated many times = chitin (polymer)','small'))},
+septa:()=>S(640,250,'Septate and nonseptate hyphae',
+ tx(30,28,'Septate hypha','bold','start')+tube('M50 75H590')+[190,320,450].map(x=>`<path d="M${x} 58v11M${x} 81v11" stroke="var(--c1)" stroke-width="4"/>`).join('')+[110,255,385,520].map(x=>dot(x,75,8,3)).join('')+tx(320,118,'Septa (cross walls) with a pore; cytoplasm and nuclei can pass','small')+
+ tx(30,160,'Nonseptate (coenocytic) hypha','bold','start')+tube('M50 200H590',2)+[90,150,190,265,320,370,440,475,550].map((x,i)=>dot(x,i%2?193:207,7,3)).join('')+tx(320,242,'Many nuclei in a common cytoplasm (e.g. Rhizopus)','small')),
+digest:()=>flow([['Fungal hypha secretes enzymes','into the surrounding environment'],['Enzymes hydrolyze (break down)','complex organic compounds'],['Simpler compounds form','e.g. glucose and amino acids'],['Fungus absorbs the simple compounds']],'Extracellular digestion'),
+tip:()=>S(640,170,'Hyphal growth at the tips',tube('M40 110C180 110 260 90 420 90H520',1,24)+tube('M230 100C270 70 300 45 390 40',1,20)+tube('M330 92C370 125 400 140 470 140',1,20)+arrow(540,90,610,90)+arrow(408,40,470,36)+arrow(488,140,550,142)+tx(120,150,'Nuclei divide by mitosis','small')+tx(530,70,'tip extension','small')+tx(240,35,'branching','small')),
+temp:()=>{const x=t=>60+t*13;return S(640,150,'Temperature line',`<rect x="60" y="68" width="520" height="12" rx="6" fill="var(--f2)" stroke="var(--c2)"/>`+[[5,'5°C','Psychrophilic fungi',2],[23,'23°C','Most fungi',1],[37,'37°C','Pathogenic fungi',5]].map(a=>dot(x(a[0]),74,10,a[3])+tx(x(a[0]),45,a[1],'bold')+tx(x(a[0]),110,a[2],'small')).join('')+tx(x(25),133,'25°C: ambient temperature quoted for dimorphic molds','small'))},
+ph:()=>{let b='';for(let i=0;i<=14;i++){const on=i==5||i==6;b+=`<rect x="${20+i*40}" y="40" width="38" height="44" rx="6" fill="var(--f${i<7?5:i==7?2:1})" stroke="${on?'var(--ink)':'var(--line)'}" stroke-width="${on?3:1}"/>`+tx(39+i*40,68,i,'bold')}return S(640,130,'pH scale with 5 to 6 highlighted',b+tx(259,30,'Many fungi thrive: pH 5–6','bold')+tx(110,110,'← more acidic','small')+tx(520,110,'more alkaline →','small'))},
+plates:()=>S(640,170,'Two glucose-rich laboratory media',[[170,'Sabouraud dextrose','(glucose) agar',2],[470,'Potato dextrose','agar',4]].map(a=>`<ellipse cx="${a[0]}" cy="80" rx="110" ry="55" fill="var(--f${a[3]})" stroke="var(--c${a[3]})" stroke-width="3"/>`+circ(a[0]-40,70,16,1)+circ(a[0]+30,95,22,1)+circ(a[0]+45,60,9,1)+tx(a[0],153,a[1]+' '+a[2],'bold')).join('')),
+myco:()=>S(640,230,'Mycorrhizal exchange',box(40,80,170,70,['Plant root','makes carbohydrates'],2)+box(430,80,170,70,['Mycorrhizal fungus','second root system'],4)+arrow(215,95,425,95)+tx(320,80,'carbohydrates','bold')+arrow(425,135,215,135)+tx(320,160,'essential minerals + water','bold')+tx(320,210,'Result: promoted plant growth','small')),
+spores:()=>{let b=tx(110,22,'Sporangiospores','bold')+tube('M110 200V110',1,8)+circ(110,80,45,1)+[[90,65],[118,58],[132,82],[103,90],[85,92],[118,105],[108,75]].map(p=>dot(...p,7,3)).join('')+tx(110,222,'inside a sporangium','small')+
+ tx(320,22,'Conidia','bold')+tube('M320 200V120',2,8)+[-45,-15,15,45].map(a=>{let s=`<g transform="rotate(${a} 320 120)">`+tube('M320 120V95',2,6);for(let i=0;i<3;i++)s+=dot(320,80-i*17,8,4);return s+'</g>'}).join('')+tx(320,222,'unprotected, on a conidiophore','small')+
+ tx(530,22,'Arthrospores','bold');[0,1,2,3].forEach(i=>b+=`<rect x="${515+(i%2?8:-4)}" y="${45+i*42}" width="30" height="34" rx="6" fill="var(--f5)" stroke="var(--c5)" stroke-width="2"/>`);return S(640,232,'Three kinds of asexual spore',b+tx(530,222,'hyphal fragmentation','small'))},
+bud:()=>S(640,180,'Budding stages',circ(70,85,40,3)+tx(70,160,'1. Parent cell','small')+`<path d="M205 45a40 40 0 1 0 28 68q40-8 20-42q-12-24-48-26z" fill="var(--f3)" stroke="var(--c3)" stroke-width="2"/>`+tx(215,160,'2. Swells at one edge','small')+circ(370,95,40,3)+circ(418,60,24,4)+tx(385,160,'3. Blastospore develops','small')+circ(520,95,40,3)+circ(595,48,24,4)+tx(540,160,'4. Breaks free','small')+arrow(122,85,155,85)+arrow(275,85,315,85)+arrow(445,95,470,95)),
+sexual:()=>flow([['Opposite mating types come together and fuse'],['Heterokaryon','genetically different nuclei share one cytoplasm'],['Nuclei fuse: diploid cell'],['Meiosis halves the chromosome number'],['Haploid condition restored','haploid spores, often in a fruiting body']],'Sexual cycle'),
+zygocycle:()=>S(640,170,'Zygospore formation',tube('M30 70H190',1,28)+tx(100,120,'Mating type A hypha','small')+tube('M450 70H610',5,28)+tx(540,120,'Opposite mating type','small')+arrow(205,70,260,70)+arrow(435,70,380,70)+circ(320,70,48,3)+[[300,55],[338,60],[310,88],[340,86]].map((p,i)=>dot(...p,7,i%2?5:1)).join('')+tx(320,150,'Zygospore: heterokaryotic, diploid','bold')),
+ascus:()=>{let b=`<path d="M90 55H500Q570 55 570 85T500 115H90Q60 115 60 85T90 55z" fill="var(--f4)" stroke="var(--c4)" stroke-width="3"/>`;for(let i=0;i<8;i++)b+=`<ellipse cx="${110+i*60}" cy="85" rx="24" ry="19" fill="var(--f3)" stroke="var(--c3)" stroke-width="2"/>`+tx(110+i*60,90,i+1,'bold');return S(640,160,'Ascus with eight ascospores',b+tx(320,30,'Ascus (sac)','bold')+tx(320,145,'8 haploid ascospores','small'))},
+lichen:()=>{let b=`<rect x="60" y="40" width="400" height="180" rx="14" fill="var(--card)" stroke="var(--line)"/>`;const layer=(y,al)=>{let s=`<rect x="64" y="${y}" width="392" height="44" fill="var(--f4)"/>`;for(let i=0;i<19;i++)s+=`<path d="M${72+i*20} ${y+4}q16 18 0 36" fill="none" stroke="var(--c4)" stroke-width="3"/>`;if(al)for(let i=0;i<9;i++)s+=circ(92+i*42,y+22,11,2);return s};b+=layer(44,1)+layer(172,1);b+=`<path d="M70 100L190 165M130 96L300 160M250 95L180 168M300 98L430 162M440 100L330 165M390 95L250 150" stroke="var(--c4)" stroke-width="2" fill="none"/>`+`<path d="M190 44q40-34 80 0z" fill="var(--f5)" stroke="var(--c5)" stroke-width="2"/>`+tx(230,22,'Ascocarp (fruiting body)','small');[[62,'Upper surface: hyphae + algae'],[135,'Loose fungal hyphae (centre)'],[198,'Lower surface: hyphae + algae']].forEach(a=>b+=arrow(480,a[0],462,a[0])+tx(488,a[0]+4,a[1],'small','start'));return S(690,235,'Lichen cross section',b)},
+basidium:()=>S(640,240,'Mushroom cap, gills, basidium and basidiospores',`<path d="M40 100Q150 0 260 100z" fill="var(--f5)" stroke="var(--c5)" stroke-width="3"/><rect x="132" y="100" width="36" height="105" rx="8" fill="var(--f3)" stroke="var(--c3)" stroke-width="2"/>`+[60,80,100,120,180,200,220,240].map(x=>`<line x1="${x}" y1="100" x2="${x}" y2="124" stroke="var(--c5)" stroke-width="3"/>`).join('')+tx(150,228,'Mushroom: cap with gills below','small')+arrow(255,120,370,120)+tx(312,108,'on a gill','small')+`<path d="M440 210C440 180 420 150 425 125C430 90 520 90 525 125C530 150 510 180 510 210z" fill="var(--f1)" stroke="var(--c1)" stroke-width="3"/>`+[[420,62,440,105],[455,45,462,98],[497,45,488,98],[532,62,510,105]].map(a=>`<line x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" stroke="var(--c1)" stroke-width="3"/>`+circ(a[0],a[1],13,3)).join('')+tx(475,228,'Basidium (club-shaped)','bold')+tx(590,40,'Basidiospores','small')),
+mito:()=>flow([['No known sexual cycle'],['Asexual spores, budding or fragmentation','spores are products of mitosis'],['Hyphal segments blown with dust or deposited','on environmental surfaces'],['Example: athlete\'s foot fungus','on towels and shower room floors']],'Mitosporic fungi')
+};
+
+// Mind maps: [label, [children]]
+const MAPS={
+classes:["Fungi: classification",["Fungi (16.2)",[["Chytridiomycota",[["Chytrids; aquatic"],["Flagellated cells"]]],["Glomeromycota",[["Root mycorrhizae"]]],["Zygomycota",[["Bread molds; zygospore"]]],["Ascomycota",[["Sac fungi; ascus"]]],["Basidiomycota",[["Club fungi; basidium"]]],["Mitosporic (informal)",[["No known sexual cycle"]]]]]],
+traits:["Shared characteristics of fungi",["Fungi",[["Life cycle",[["Growth (vegetative) phase"],["Reproductive phase"]]],["Growth forms",[["Molds: filaments"],["Yeasts: unicellular"],["Dimorphic: both"]]],["Cell",[["Eukaryotic"],["Chitin cell wall"],["No chlorophyll"]]],["Nutrition",[["Heterotrophic"],["Absorption"]]]]]],
+growth:["Factors influencing fungal growth",["Fungal growth",[["Moisture"],["Nutrients",[["Absorbed; high sugar helps"]]],["Oxygen",[["Mostly aerobic"],["Facultative yeasts"]]],["Temperature",[["Most ≈23°C"],["Pathogens 37°C"],["Psychrophiles ≈5°C"]]],["pH",[["Mildly acidic 5–6"]]]]]],
+symbiosis:["Relationships between fungi and plants",["Mutualism",[["Mycorrhizae",[["Invade or envelop roots"],["Take carbohydrates"],["Give minerals and water"]]],["Endophytes",[["Within plants, esp. leaves"],["No disease"],["Better growth opportunities"]]]]]],
+repro:["Reproduction through spores",["Sporulation",[["Asexual (mitosis)",[["Sporangiospores"],["Conidia"],["Arthrospores"],["Budding: blastospores"]]],["Sexual",[["Mating types fuse"],["Heterokaryon → diploid"],["Meiosis → haploid"]]]]]],
+origin:["Chytrid evidence and conclusions",["Chytrids",[["Predominantly aquatic",[["Fungi originated in water"]]],["Flagellated reproductive cells",[["Other fungi lost this trait"]]],["Chitin walls",[["Shared with other fungi"]]]]]],
+asco:["Ascomycota examples",["Ascomycota",[["Useful",[["S. cerevisiae: baker's yeast"],["M. esculentum: edible morel"],["P. chrysogenum: penicillin"]]],["Harmful",[["A. flavus: aflatoxin"],["C. parasitica: chestnut death"],["C. albicans: thrush"]]],["Partnerships",[["Mycorrhizae, endophytes"],["Lichens"]]]]]],
+basidio:["Basidiomycota",["Basidiomycota",[["Familiar forms",[["Mushrooms"],["Puffballs"]]],["Sexual structures",[["Basidia"],["Basidiospores"]]],["Ecology",[["Some form mycorrhizae"],["Rusts (orange-red)"],["Smuts (sooty black)"]]]]]]
+};
+function mindmap(key){const [label,root]=MAPS[key];let row=0,nodes=[],lines=[],depth=0;
+ const walk=(n,d)=>{depth=Math.max(depth,d);const kids=n[1]||[];let y;const cs=kids.map(k=>walk(k,d+1));if(cs.length)y=(cs[0].y+cs[cs.length-1].y)/2;else y=26+row++*42;const me={t:n[0],d,y};nodes.push(me);cs.forEach(c=>lines.push([me,c]));return me};
+ walk(root,0);const X=[8,200,438],W=[150,200,232],w=X[depth]+W[depth]+8;
+ return S(w,row*42+10,label,lines.map(([a,b])=>{const x1=X[a.d]+W[a.d],x2=X[b.d],m=(x1+x2)/2;return `<path d="M${x1} ${a.y}C${m} ${a.y} ${m} ${b.y} ${x2} ${b.y}" fill="none" stroke="var(--line2)" stroke-width="2"/>`}).join('')+nodes.map(n=>`<rect x="${X[n.d]}" y="${n.y-17}" width="${W[n.d]}" height="34" rx="9" fill="var(--f${n.d+1})" stroke="var(--c${n.d+1})"/>`+tx(X[n.d]+W[n.d]/2,n.y+5,n.t,n.d<2?'bold':'small')).join(''))+`<figcaption>Mind map: ${label}.</figcaption>`}
+
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const ICON={menu:'M3 6h18M3 12h18M3 18h18',home:'M3 11l9-8 9 8M5 10v10h14V10',quiz:'M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 18h.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20',exam:'M7 3h10v4H7zM7 5H5v16h14V5h-2M9 14l2 2 4-4',cards:'M3 7h14v13H3zM7 7V4h14v13h-4',mistake:'M12 3l10 18H2zM12 10v5M12 18h.01',map:'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',mark:'M6 3h12v18l-6-4-6 4z',stats:'M4 20V10M10 20V4M16 20v-7M22 20H2',note:'M5 3h10l4 4v14H5zM8 12h8M8 16h8M8 8h4',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M21 21l-5-5',moon:'M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11',sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5',focus:'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',up:'M12 19V5M6 11l6-6 6 6',down:'M12 5v14M6 13l6 6 6-6',print:'M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z'};
+const icon=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
+
+// ---------- storage ----------
+const KEY='fungi16.v1';
+const DEFAULTS=()=>({done:{},quiz:[],exams:[],mistakes:{},cards:{},bookmarks:{},prefs:{theme:'light',focus:false,fs:16},recent:null,active:null,qstats:{},read:{},time:0});
+let S=DEFAULTS(), canStore=true;
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='object')S=Object.assign(DEFAULTS(),r)}catch(e){canStore=false}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(canStore){canStore=false;toast('Progress cannot be saved in this browser mode.')}}};
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+function confirmBox(title,body,okLabel,onOk){const d=$('#dlg');d.innerHTML=`<h2>${title}</h2><p>${body}</p><div class="row"><button id="dNo">Cancel</button><button class="primary" id="dOk">${okLabel}</button></div>`;$('#dNo',d).onclick=()=>d.close();$('#dOk',d).onclick=()=>{d.close();onOk()};d.showModal()}
+
+// ---------- data ----------
+const L=Object.fromEntries(LESSONS.map(l=>[l.id,l])), Q=Object.fromEntries(QB.map(q=>[q.id,q]));
+const lessonNo=id=>LESSONS.findIndex(l=>l.id===id)+1;
+const DIFF={1:'Easy',2:'Medium',3:'Hard'};
+const inCat=(q,c)=>c==='all'||q.c===c||q.f===c;
+const where=q=>`Chapter 16 › Section ${L[q.l].sec} (${COURSE.sections[L[q.l].sec]}) › <a href="#/lesson/${q.l}">Lesson ${lessonNo(q.l)}: ${L[q.l].title}</a>`;
+
+function figures(root){
+ $$('figure[data-img]',root).forEach(f=>{const [file,cap,by]=IMAGES[f.dataset.img];const enc=encodeURIComponent(file.replace(/ /g,'_'));const page='https://commons.wikimedia.org/wiki/File:'+enc;
+  f.innerHTML=`<img alt="${esc(cap)}" loading="lazy" referrerpolicy="no-referrer" src="https://commons.wikimedia.org/wiki/Special:FilePath/${enc}?width=800"><figcaption>${cap}<br><span class="small">Image: ${esc(by)} · <a href="${page}" target="_blank" rel="noopener">source and licence (Wikimedia Commons)</a></span></figcaption>`;
+  const im=$('img',f);im.onerror=()=>{const d=document.createElement('div');d.className='imgfail';d.innerHTML='Photo unavailable (offline or blocked). The caption and source link are below.';im.replaceWith(d)}});
+ $$('figure[data-svg]',root).forEach(f=>f.insertAdjacentHTML('afterbegin',SVG[f.dataset.svg]()));
+ $$('figure[data-map]',root).forEach(f=>f.innerHTML=mindmap(f.dataset.map));
+}
+
+// search index + definition cards, built from lesson HTML
+const INDEX=[], DEFCARDS=[];
+LESSONS.forEach(l=>{const t=document.createElement('template');t.innerHTML=l.html;
+ INDEX.push({l:l.id,b:null,text:`Chapter 16 Fungi. Section ${l.sec} ${COURSE.sections[l.sec]}. ${l.title}`});
+ [...t.content.children].forEach((el,i)=>{let text='';
+  if(el.dataset.img)text=IMAGES[el.dataset.img][1];else if(el.dataset.map){const w=n=>[n[0],...(n[1]||[]).map(w)].join('; ');text=w(MAPS[el.dataset.map][1])}else{const c=el.cloneNode(true);$$('li,p,th,td,caption,summary,span',c).forEach(x=>x.append(' '));text=c.textContent}
+  text=text.replace(/\s+/g,' ').trim();if(text)INDEX.push({l:l.id,b:i,text});
+  if(el.classList.contains('def'))DEFCARDS.push({cat:'Terms & Definitions',f:$('.def-term',el).textContent,b:$('p',el).innerHTML,l:l.id})})});
+
+const CARDS=[...DEFCARDS];
+const card=(cat,l,f,b)=>CARDS.push({cat,l,f,b});
+card('Discoveries & Findings','l7','What do chytrids tell us about where fungi originated?','Chytrids are predominantly aquatic, so the fungi originated in the water along with plants and animals.');
+card('Discoveries & Findings','l7','What does the presence of flagellated cells only in chytrids suggest?','Other fungi lost this trait at some point in their evolutionary history.');
+card('Discoveries & Findings','l9','Aflatoxin: source and significance?','Produced by <i>Aspergillus flavus</i>; contaminates nuts and stored grain; both a toxin and the most potent known natural carcinogen.');
+card('Discoveries & Findings','l9','Which mold produces penicillin?','<i>Penicillium chrysogenum</i>.');
+card('Discoveries & Findings','l9','What did <i>Cryphonectria parasitica</i> do?','It was responsible for the death of 4 billion chestnut trees in the eastern United States.');
+card('Discoveries & Findings','l6','How can a fungus become resistant to fungicides?','As a result of chromosomal changes during sexual reproduction.');
+card('Important Figures','l3','Temperatures: most fungi, pathogens, psychrophiles?','About 23°C; 37°C; as low as 5°C.');
+card('Important Figures','l3','Preferred pH of many fungi?','Mildly acidic, between 5 and 6.');
+card('Important Figures','l4','Share of examined plant species with mycorrhizae?','95%');
+card('Important Figures','l8','Share of land plants with Glomeromycota in their roots?','More than 80 percent.');
+card('Important Figures','l9','Ascomycota share of known fungi; ascospores per ascus?','About 75 percent; eight haploid ascospores.');
+card('Important Figures','l10','Basidiomycota: species and share?','About 30,000 identified species; 37 percent of known true fungi.');
+card('Classifications','l7','Name the five phyla of fungi.','Chytridiomycota, Glomeromycota, Zygomycota, Ascomycota, Basidiomycota.');
+card('Classifications','l7','On what basis is a fungus placed in a phylum?','Its mode of sexual reproduction.');
+card('Classifications','l9','Examples of useful ascomycetes?','<i>Saccharomyces cerevisiae</i> (Baker\'s yeast), <i>Morchella esculentum</i> (edible morel), <i>Penicillium chrysogenum</i> (penicillin).');
+card('Classifications','l9','Disease-associated ascomycetes?','<i>Aspergillus flavus</i> (aflatoxin), <i>Cryphonectria parasitica</i> (chestnut death), <i>Candida albicans</i> (thrush, diaper rash, vaginitis).');
+card('Classifications','l5','Name the asexual spore types in the chapter.','Sporangiospores, conidia, arthrospores and blastospores.');
+card('Comparisons','l1','Fungi vs plants?','Fungi: no chlorophyll, chitin walls, most not truly multicellular, heterotrophic. Plants: chlorophyll, cellulose walls, autotrophic.');
+card('Comparisons','l2','Septate vs nonseptate hyphae?','Septate hyphae have cross walls with pores; nonseptate (coenocytic) hyphae have many nuclei in a common cytoplasm.');
+card('Comparisons','l6','Asexual vs sexual reproduction?','Asexual: mitosis, genetically identical spores. Sexual: mating types fuse, nuclear fusion and meiosis, new genetic forms.');
+card('Comparisons','l10','Rusts vs smuts?','Rusts: orange-red colour on infected plants. Smuts: sooty black masses of spores.');
+card('Comparisons','l10','Ascomycota vs Basidiomycota?','Sac fungi with asci and ascospores vs club fungi with basidia and basidiospores.');
+card('Comparisons','l4','Mycorrhizae vs endophytes?','Mycorrhizae invade or envelop roots; endophytes live entirely within plants, especially leaf tissue.');
+CARDS.forEach((c,i)=>c.id=c.cat[0]+'|'+c.f.replace(/<[^>]+>/g,''));
+
+// ---------- question engine ----------
+const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9°]+/g,' ').replace(/^(the|a|an) /,'').trim().replace(/ /g,'');
+function makeState(q){const st={id:q.id,ans:null};
+ if(q.f==='mc')st.sh=shuffle([q.a,...q.w.map(w=>w[0])]);
+ if(q.f==='tf')st.sh=shuffle([true,false]);
+ if(q.f==='match')st.sh=shuffle(q.pairs.map(p=>p[1]));
+ if(q.f==='match')st.left=shuffle(q.pairs.map(p=>p[0]));
+ if(q.f==='order'){do st.sh=shuffle(q.items);while(st.sh.join()===q.items.join())}
+ return st}
+function answered(q,a){if(a===null||a===undefined)return false;if(q.f==='fill')return a.trim()!=='';if(q.f==='match')return q.pairs.every(p=>a[p[0]]);return true}
+function correct(q,a){if(!answered(q,a))return false;
+ if(q.f==='mc')return a===q.a;if(q.f==='tf')return a===q.a;
+ if(q.f==='fill')return q.a.some(x=>norm(x)===norm(a));
+ if(q.f==='match')return q.pairs.every(p=>a[p[0]]===p[1]);
+ return a.join('\u0001')===q.items.join('\u0001')}
+const prompt=q=>q.f==='tf'?`True or false: “${q.q}”`:q.q;
+function show(q,a){if(!answered(q,a)&&!(q.f==='match'&&a))return '<i>No answer</i>';
+ if(q.f==='tf')return a?'True':'False';
+ if(q.f==='match')return '<ul>'+q.pairs.map(p=>`<li>${esc(p[0])} → ${esc(a[p[0]]||'—')}</li>`).join('')+'</ul>';
+ if(q.f==='order')return '<ol>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ol>';
+ return esc(a)}
+const key=q=>q.f==='match'?show(q,Object.fromEntries(q.pairs)):q.f==='order'?show(q,q.items):q.f==='fill'?esc(q.a[0]):show(q,q.a);
+function whyWrong(q,a){if(!answered(q,a))return 'No complete answer was given.';
+ if(q.f==='mc'){const w=q.w.find(w=>w[0]===a);return w?w[1]:''}
+ if(q.f==='tf')return `You answered “${a?'True':'False'}”, but the chapter shows the statement is ${q.a?'true':'false'}.`;
+ if(q.f==='fill')return `“${esc(a)}” is not the word or figure the chapter uses to complete this statement.`;
+ if(q.f==='match'){const bad=q.pairs.filter(p=>a[p[0]]!==p[1]);return 'Mismatched: '+bad.map(p=>`<b>${esc(p[0])}</b> belongs with “${esc(p[1])}”, not “${esc(a[p[0]])}”`).join('; ')+'.'}
+ const i=a.findIndex((x,i)=>x!==q.items[i]);return `The sequence goes wrong at position ${i+1}: “${esc(q.items[i])}” should come there.`}
+const quotes=q=>[].concat(q.s).map(s=>`<blockquote>${esc(s)}</blockquote>`).join('');
+function feedback(q,a){const ok=correct(q,a);return `<div class="fb ${ok?'ok':'no'}" role="status"><h3 style="margin-top:0">${ok?'✓ Correct':'✗ Incorrect'}</h3>
+ ${ok?'':`<div><b>Your answer:</b> ${show(q,a)}</div>`}<div><b>Correct answer:</b> ${key(q)}</div>
+ ${ok?`<p><b>Why it is correct:</b> ${esc(q.e)}</p>`:`<p><b>Why your answer is incorrect:</b> ${whyWrong(q,a)}</p><p><b>The correct concept:</b> ${esc(q.e)}</p>`}
+ <p class="small"><b>Where to find it:</b> ${where(q)}</p><div class="small"><b>From the original text:</b>${quotes(q)}</div></div>`}
+// draws the answer controls; calls change() after every edit
+function controls(box,q,st,change,locked){
+ const draw=()=>{box.innerHTML='';
+  if(q.f==='mc'||q.f==='tf'){st.sh.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=q.f==='tf'?(o?'True':'False'):o;b.setAttribute('aria-pressed',st.ans===o);
+    if(st.ans===o)b.classList.add('sel');if(locked){b.disabled=true;b.style.opacity=1;if(o===q.a)b.classList.add('right');else if(st.ans===o)b.classList.add('wrong')}
+    b.onclick=()=>{st.ans=o;draw();change()};box.append(b)})}
+  else if(q.f==='fill'){const i=document.createElement('input');i.type='text';i.value=st.ans||'';i.placeholder='Type your answer';i.setAttribute('aria-label','Your answer');i.autocomplete='off';i.disabled=locked;i.style.width='100%';i.oninput=()=>{st.ans=i.value;change()};i.onkeydown=e=>{if(e.key==='Enter'){const c=$('#check');if(c&&!c.disabled)c.click()}};box.append(i)}
+  else if(q.f==='match'){st.left.forEach(l=>{const d=document.createElement('div');d.className='pair';d.innerHTML=`<span>${esc(l)}</span><select aria-label="Match for ${esc(l)}" ${locked?'disabled':''}><option value="">Choose…</option>${st.sh.map(r=>`<option ${st.ans&&st.ans[l]===r?'selected':''}>${esc(r)}</option>`).join('')}</select>`;$('select',d).onchange=e=>{st.ans=Object.assign({},st.ans,{[l]:e.target.value});change()};box.append(d)})}
+  else{const list=st.ans||st.sh;list.forEach((it,i)=>{const d=document.createElement('div');d.className='ord';d.innerHTML=`<b>${i+1}.</b><span>${esc(it)}</span><button aria-label="Move up" ${locked||!i?'disabled':''}>${icon('up')}</button><button aria-label="Move down" ${locked||i===list.length-1?'disabled':''}>${icon('down')}</button>`;
+    $$('button',d).forEach((b,k)=>b.onclick=()=>{const a=list.slice(),j=i+(k?1:-1);[a[i],a[j]]=[a[j],a[i]];st.ans=a;draw();change()});box.append(d)});
+   if(!locked){const c=document.createElement('button');c.textContent=st.ans?'✓ Order recorded':'Keep this order as my answer';c.onclick=()=>{st.ans=list.slice();draw();change()};box.append(c)}}};
+ draw()}
+function record(q,a,practice){const s=S.qstats[q.l]||(S.qstats[q.l]={r:0,t:0});s.t++;
+ if(correct(q,a)){s.r++;if(practice)delete S.mistakes[q.id]}
+ else if(answered(q,a)){const m=S.mistakes[q.id];S.mistakes[q.id]={ans:a,n:(m?m.n:0)+1,date:Date.now()}}}
+
+// ---------- views ----------
+const main=()=>$('#main'); let session=null, cleanup=null;
+const V={};
+V.home=()=>{const done=LESSONS.filter(l=>S.done[l.id]).length,qr=S.quiz.reduce((a,x)=>a+x.score,0),qt=S.quiz.reduce((a,x)=>a+x.total,0),last=S.exams[S.exams.length-1],best=S.exams.length?Math.max(...S.exams.map(e=>pct(e.score,e.total))):0,rec=L[S.recent],next=LESSONS.find(l=>!S.done[l.id]);
+ const stat=(v,t)=>`<div class="card stat"><b>${v}</b><span>${t}</span></div>`;
+ main().innerHTML=`<div class="card"><span class="pill">Course dashboard</span><h1>${COURSE.title}</h1><p class="muted">Characteristics and classification of fungi.</p>
+ <div class="row sp"><b>Overall progress</b><span>${done} of ${LESSONS.length} lessons · ${pct(done,LESSONS.length)}%</span></div><div class="bar"><i style="width:${pct(done,LESSONS.length)}%"></i></div>
+ <p class="row">${rec?`<a class="btn primary" href="#/lesson/${rec.id}">Continue: Lesson ${lessonNo(rec.id)}</a>`:`<a class="btn primary" href="#/lesson/l1">Start studying</a>`}${next&&rec&&next.id!==rec.id?`<a class="btn" href="#/lesson/${next.id}">Next unfinished lesson</a>`:''}</p></div>
+ <div class="grid">${stat(1,'Chapter (2 sections)')}${stat(LESSONS.length,'Lessons')}${stat(done,'Completed lessons')}${stat(qt?pct(qr,qt)+'%':'—',`Quiz performance (${S.quiz.length} quizzes, ${qr}/${qt} correct)`)}${stat(last?pct(last.score,last.total)+'%':'—',last?`Latest exam · best ${best}% · ${S.exams.length} taken`:'No examinations yet')}${stat(`${CARDS.filter(c=>S.cards[c.id]==='know').length}/${CARDS.length}`,'Flashcards known')}${stat(Object.keys(S.mistakes).length,'Mistakes to review')}</div>
+ <div class="card"><h2>Recently studied lesson</h2><p>${rec?`<a href="#/lesson/${rec.id}">Lesson ${lessonNo(rec.id)}: ${rec.title}</a>`:'Nothing yet. Open any lesson to begin.'}</p></div>
+ <h2>Quick navigation</h2><div class="grid">${[['quiz','Quizzes',QB.length+' questions'],['exam','Exam simulation','20, 40 or 60 questions'],['cards','Flashcards',CARDS.length+' cards'],['mistakes','My Mistakes','Practise them again'],['maps','Mind maps & diagrams','Visual revision'],['review','Source & review notes','Original text and flags']].map(a=>`<a class="card" style="text-decoration:none;color:inherit" href="#/${a[0]}">${icon(a[0]==='review'?'note':a[0]==='maps'?'map':a[0]==='mistakes'?'mistake':a[0])} <b>${a[1]}</b><br><span class="muted small">${a[2]}</span></a>`).join('')}</div>
+ ${Object.entries(COURSE.sections).map(([n,t])=>`<div class="card"><h2>${n} ${t}</h2>${LESSONS.filter(l=>l.sec===n).map(l=>`<div class="row sp" style="padding:.25em 0"><a href="#/lesson/${l.id}">${lessonNo(l.id)}. ${l.title}</a><span class="small muted">${S.done[l.id]?'✓ Completed':S.read[l.id]?S.read[l.id]+'% read':'Not started'}</span></div>`).join('')}</div>`).join('')}`};
+
+V.lesson=(id,block)=>{const l=L[id]||LESSONS[0];const n=lessonNo(l.id),prev=LESSONS[n-2],next=LESSONS[n];S.recent=l.id;save();
+ const nav=`<div class="row sp noprint">${prev?`<a class="btn" href="#/lesson/${prev.id}">← Previous lesson</a>`:'<span></span>'}${next?`<a class="btn" href="#/lesson/${next.id}">Next lesson →</a>`:`<a class="btn" href="#/exam">Go to examination →</a>`}</div>`;
+ main().innerHTML=`<article class="card lesson"><span class="pill">Section ${l.sec} · Lesson ${n} of ${LESSONS.length}</span><h1>${l.title}</h1>
+ <div class="row noprint"><button id="done"></button><button id="print">${icon('print')} Print lesson</button><button id="expand">Expand all</button><a class="btn" href="#/quiz/${l.id}">${icon('quiz')} Quiz this lesson</a></div>
+ <div id="body">${l.html}</div><hr>${nav}</article>`;
+ const body=$('#body');
+ [...body.children].forEach((el,i)=>{el.classList.add('block');el.id='b'+i;
+  if(el.matches('p,ul,.def,.fact,.figtext,.tablewrap,figure')){const k=l.id+':'+i,b=document.createElement('button');b.className='bm'+(S.bookmarks[k]?' on':'');b.innerHTML=icon('mark');b.title='Bookmark this information';b.setAttribute('aria-label','Bookmark this information');b.setAttribute('aria-pressed',!!S.bookmarks[k]);
+   b.onclick=()=>{if(S.bookmarks[k])delete S.bookmarks[k];else S.bookmarks[k]={l:l.id,b:i,date:Date.now()};save();const on=!!S.bookmarks[k];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);toast(on?'Bookmarked':'Bookmark removed')};el.dataset.bm=k;el._bm=b}});
+ figures(body);$$('.block[data-bm]',body).forEach(el=>el.append(el._bm));
+ const d=$('#done'),paint=()=>{d.textContent=S.done[l.id]?'✓ Completed (click to undo)':'Mark lesson as complete';d.className=S.done[l.id]?'':'primary'};
+ d.onclick=()=>{if(S.done[l.id])delete S.done[l.id];else S.done[l.id]=Date.now();save();paint();sidebar()};paint();
+ $('#print').onclick=()=>window.print();
+ $('#expand').onclick=e=>{const open=$$('details',body).some(x=>!x.open);$$('details',body).forEach(x=>x.open=open);e.target.textContent=open?'Collapse all':'Expand all';if(!$$('details',body).length)toast('This lesson has no expandable sections.')};
+ const onScroll=()=>{const h=document.documentElement,max=h.scrollHeight-h.clientHeight,p=max>0?Math.min(100,Math.round(h.scrollTop/max*100)):100;$('#readbar').style.width=p+'%';if(p>(S.read[l.id]||0)){S.read[l.id]=p;clearTimeout(onScroll.t);onScroll.t=setTimeout(save,400)}};
+ addEventListener('scroll',onScroll,{passive:true});cleanup=()=>{removeEventListener('scroll',onScroll);$('#readbar').style.width=0;save()};
+ if(block!==undefined){const el=$('#b'+block);if(el){const dt=el.closest('details');if(dt)dt.open=true;requestAnimationFrame(()=>{el.scrollIntoView({block:'center',behavior:'instant'});el.classList.add('flash-hit')})}}};
+
+// ----- quizzes -----
+V.quiz=(preset)=>{if(session&&!preset)return runQuiz();session=null;
+ main().innerHTML=`<div class="card"><h1>Interactive quizzes</h1><p class="muted">Question order and answer options are shuffled every time. Feedback appears after each answer.</p>
+ <div class="grid"><label>Lesson<br><select id="fl"><option value="all">All lessons</option>${LESSONS.map((l,i)=>`<option value="${l.id}" ${preset===l.id?'selected':''}>${i+1}. ${l.title}</option>`).join('')}</select></label>
+ <label>Question type<br><select id="fc"><option value="all">All types</option>${Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
+ <label>Difficulty<br><select id="fd"><option value="all">All levels</option><option value="1">Easy</option><option value="2">Medium</option><option value="3">Hard</option></select></label>
+ <label>Number of questions<br><select id="fn"><option>10</option><option>20</option><option>40</option><option value="999">All matching</option></select></label></div>
+ <p id="avail" aria-live="polite"></p><button class="primary" id="go">Start quiz</button></div>
+ <p class="note">The chapter names no scientists, dates or experiments. “Discoveries &amp; Findings” and “Experiments &amp; Theories” questions test the findings and evidence-based conclusions that the text does state.</p>`;
+ const pool=()=>QB.filter(q=>($('#fl').value==='all'||q.l===$('#fl').value)&&inCat(q,$('#fc').value)&&($('#fd').value==='all'||q.d==$('#fd').value));
+ const upd=()=>{const n=pool().length;$('#avail').textContent=n?`${n} questions match these filters.`:'No questions match. Change a filter.';$('#go').disabled=!n};$$('select').forEach(s=>s.onchange=upd);upd();
+ $('#go').onclick=()=>startQuiz(shuffle(pool()).slice(0,+$('#fn').value),{scope:$('#fl').value==='all'?'All lessons':'Lesson '+lessonNo($('#fl').value)})};
+function startQuiz(qs,opt){session={items:qs.map(makeState),i:0,score:0,...opt};if(location.hash!=='#/quiz')location.hash='#/quiz';else{runQuiz();scrollTo(0,0)}}
+function runQuiz(){const s=session;
+ if(s.i>=s.items.length){if(!s.saved){s.saved=true;S.quiz.push({date:Date.now(),score:s.score,total:s.items.length,scope:s.scope});save()}
+  main().innerHTML=`<div class="card"><h1>Quiz complete</h1><div class="stat"><b>${s.score}/${s.items.length}</b><span>${pct(s.score,s.items.length)}% correct</span></div><p class="row"><button class="primary" id="again">New quiz</button><a class="btn" href="#/mistakes">Review My Mistakes</a><a class="btn" href="#/home">Dashboard</a></p></div>`;
+  $('#again').onclick=()=>{const p=s.practice;session=null;p?location.hash='#/mistakes':V.quiz()};return}
+ const st=s.items[s.i],q=Q[st.id];
+ main().innerHTML=`<div class="card"><div class="row sp"><span>Question ${s.i+1} of ${s.items.length} · Score ${s.score}</span><button id="quit">End quiz</button></div><div class="bar"><i style="width:${pct(s.i,s.items.length)}%"></i></div>
+ <p><span class="pill">${CATS[q.c]}</span> <span class="pill">${DIFF[q.d]}</span></p><h2>${esc(prompt(q))}</h2><div id="ctl"></div><div id="after"></div><p class="row"><button class="primary" id="check">Check answer</button><button class="primary" id="next" hidden>${s.i+1===s.items.length?'See results':'Next question →'}</button></p></div>`;
+ const c=$('#check'),sync=()=>c.disabled=!answered(q,st.ans);
+ const locked=()=>{controls($('#ctl'),q,st,()=>{},true);$('#after').innerHTML=feedback(q,st.ans);c.hidden=true;$('#next').hidden=false};
+ if(st.checked)locked();else{controls($('#ctl'),q,st,sync,false);sync()}
+ c.onclick=()=>{if(!answered(q,st.ans))return;st.checked=true;if(correct(q,st.ans))s.score++;record(q,st.ans,s.practice);save();locked();runQuizHead()};
+ const runQuizHead=()=>{$('.card .row.sp span').textContent=`Question ${s.i+1} of ${s.items.length} · Score ${s.score}`;sidebar()};
+ $('#next').onclick=()=>{s.i++;runQuiz();scrollTo(0,0)};
+ $('#quit').onclick=()=>{const n=s.items.filter(x=>x.checked).length;if(n&&!s.saved){S.quiz.push({date:Date.now(),score:s.score,total:n,scope:s.scope+' (ended early)'});save()}session=null;V.quiz()}}
+
+// ----- exam -----
+const EXAMS=[[20,'Short Exam'],[40,'Standard Exam'],[60,'Comprehensive Final Exam']];
+function pick(n){const pools=shuffle(LESSONS).map(l=>shuffle(QB.filter(q=>q.l===l.id))),out=[];n=Math.min(n,QB.length);while(out.length<n)pools.forEach(p=>{if(p.length&&out.length<n)out.push(p.pop())});return shuffle(out)}
+V.exam=()=>{if(S.active)return runExam();
+ main().innerHTML=`<div class="card"><h1>Final examination simulation</h1><ul><li>Countdown timer: one minute per question. The exam submits automatically at zero.</li><li>One question at a time, with free navigation and “Mark for review”.</li><li>No feedback until you submit. Lessons are locked while an exam is running.</li><li>An unfinished exam survives a page reload; the clock keeps running.</li></ul></div>
+ <div class="grid">${EXAMS.map(([n,t])=>`<div class="card"><h2>${t}</h2><p>${Math.min(n,QB.length)} questions · ${Math.min(n,QB.length)} minutes</p><button class="primary" data-n="${n}">Start</button></div>`).join('')}</div>
+ <div class="card"><h2>Examination history</h2>${S.exams.length?`<div class="tablewrap"><table><thead><tr><th>Date</th><th>Exam</th><th>Score</th><th>Time</th><th></th></tr></thead><tbody>${S.exams.map((e,i)=>`<tr><td>${new Date(e.date).toLocaleString('en')}</td><td>${e.name}</td><td>${e.score}/${e.total} (${pct(e.score,e.total)}%)</td><td>${clock(e.taken)}</td><td><a href="#/result/${i}">View</a></td></tr>`).reverse().join('')}</tbody></table></div>`:'<p class="muted">No examinations taken yet.</p>'}</div>`;
+ $$('[data-n]').forEach(b=>b.onclick=()=>{const n=+b.dataset.n,qs=pick(n);confirmBox('Start the exam?',`${qs.length} questions in ${qs.length} minutes. The timer starts now.`,'Start exam',()=>{S.active={name:EXAMS.find(e=>e[0]===n)[1],items:qs.map(makeState),i:0,marks:{},start:Date.now(),end:Date.now()+qs.length*60000};session=null;save();render()})})};
+const clock=s=>{s=Math.max(0,Math.round(s));const h=s/3600|0,m=(s%3600)/60|0;return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function runExam(){const E=S.active;if(Date.now()>=E.end)return submit(true);
+ const st=E.items[E.i],q=Q[st.id];
+ main().innerHTML=`<div class="card"><div class="row sp"><b>${E.name}</b><span class="timer" id="timer" role="timer"></span></div></div>
+ <div class="card"><div class="row sp"><span>Question ${E.i+1} of ${E.items.length}</span><button id="mark" aria-pressed="${!!E.marks[E.i]}">${E.marks[E.i]?'★ Marked for review':'☆ Mark for review'}</button></div><h2>${esc(prompt(q))}</h2><div id="ctl"></div>
+ <p class="row sp"><button id="prev" ${E.i?'':'disabled'}>← Previous</button><button id="clear">Clear answer</button><button id="nxt" ${E.i<E.items.length-1?'':'disabled'}>Next →</button></p></div>
+ <div class="card"><p id="count" aria-live="polite"></p><div class="navgrid" id="grid"></div><p class="small muted">Filled = answered · outline = current · ★ = marked for review · plain = unanswered</p><button class="primary" id="submit">Submit examination</button></div>`;
+ const grid=()=>{$('#grid').innerHTML='';let a=0;E.items.forEach((x,i)=>{const ok=answered(Q[x.id],x.ans);a+=ok;const b=document.createElement('button');b.textContent=i+1;b.className=[ok?'ans':'',i===E.i?'cur':'',E.marks[i]?'mark':''].join(' ');b.setAttribute('aria-label',`Question ${i+1}, ${ok?'answered':'unanswered'}${E.marks[i]?', marked':''}`);b.onclick=()=>go(i);$('#grid').append(b)});$('#count').textContent=`${a} answered · ${E.items.length-a} unanswered · ${Object.keys(E.marks).length} marked`};
+ const go=i=>{E.i=i;save();runExam();scrollTo(0,0)};
+ controls($('#ctl'),q,st,()=>{if(Date.now()>=E.end)return submit(true);save();grid()},false);grid();tick();
+ $('#mark').onclick=()=>{if(E.marks[E.i])delete E.marks[E.i];else E.marks[E.i]=1;save();runExam()};
+ $('#prev').onclick=()=>go(E.i-1);$('#nxt').onclick=()=>go(E.i+1);$('#clear').onclick=()=>{st.ans=null;save();runExam()};
+ $('#submit').onclick=()=>{const u=E.items.filter(x=>!answered(Q[x.id],x.ans)).length;confirmBox('Submit the examination?',`${u} unanswered and ${Object.keys(E.marks).length} marked for review. You cannot change answers after submitting.`,'Submit now',()=>submit(false))}}
+function submit(auto){const E=S.active;if(!E)return;const d=$('#dlg');if(d.open)d.close();
+ const items=E.items.map(x=>({id:x.id,ans:x.ans}));let score=0,un=0;items.forEach(x=>{const q=Q[x.id];if(correct(q,x.ans))score++;if(!answered(q,x.ans))un++;record(q,x.ans,false)});
+ S.exams.push({name:E.name,date:Date.now(),score,total:items.length,unanswered:un,taken:(Math.min(Date.now(),E.end)-E.start)/1000,auto,items});if(S.exams.length>40)S.exams.shift();S.active=null;save();
+ if(auto)toast('Time expired: your exam was submitted automatically.');const h='#/result/'+(S.exams.length-1);if(location.hash===h)render();else location.hash=h}
+V.result=i=>{const e=S.exams[+i];if(!e){location.hash='#/exam';return}
+ const items=e.items.filter(x=>Q[x.id]),wrong=e.total-e.score-e.unanswered;
+ const group=f=>{const g={};items.forEach(x=>{const k=f(Q[x.id]),o=g[k]||(g[k]={r:0,t:0});o.t++;o.r+=correct(Q[x.id],x.ans)});return g};
+ const rows=(g,label)=>Object.keys(g).sort((a,b)=>String(a).localeCompare(String(b),'en',{numeric:true})).map(k=>`<tr><th scope="row">${label(k)}</th><td>${g[k].r}/${g[k].t}</td><td>${pct(g[k].r,g[k].t)}%<div class="bar"><i style="width:${pct(g[k].r,g[k].t)}%"></i></div></td></tr>`).join('');
+ const tbl=(c,h,b)=>`<div class="tablewrap"><table><caption>${c}</caption><thead><tr><th>${h}</th><th>Correct</th><th>Percentage</th></tr></thead><tbody>${b}</tbody></table></div>`;
+ const byL=group(q=>q.l),weak=Object.entries(byL).filter(([,o])=>o.r/o.t<.7).sort((a,b)=>a[1].r/a[1].t-b[1].r/b[1].t);
+ const stat=(v,t)=>`<div class="card stat"><b>${v}</b><span>${t}</span></div>`;
+ main().innerHTML=`<div class="card"><span class="pill">${e.auto?'Submitted automatically: time expired':'Submitted'}</span><h1>${e.name}: results</h1></div>
+ <div class="grid">${stat(`${e.score}/${e.total}`,'Final score')}${stat(pct(e.score,e.total)+'%','Percentage')}${stat(e.score,'Correct answers')}${stat(wrong,'Incorrect answers')}${stat(e.unanswered,'Unanswered questions')}${stat(clock(e.taken),'Time taken')}</div>
+ <div class="card"><h2>Performance by chapter</h2>${tbl('Chapter','Chapter',rows({'Chapter 16: Fungi':{r:e.score,t:e.total}},k=>k))}${tbl('By section','Section',rows(group(q=>L[q.l].sec),k=>k+' '+COURSE.sections[k]))}${tbl('By lesson','Lesson',rows(byL,k=>`<a href="#/lesson/${k}">${lessonNo(k)}. ${L[k].title}</a>`))}</div>
+ <div class="card"><h2>Areas requiring revision</h2>${weak.length?'<ul>'+weak.map(([k,o])=>`<li><a href="#/lesson/${k}">Lesson ${lessonNo(k)}: ${L[k].title}</a> (${pct(o.r,o.t)}%)</li>`).join('')+'</ul>':'<p>No lesson scored below 70%.</p>'}</div>
+ <div class="card"><h2>Answers and explanations</h2><div class="row"><button class="primary" data-f="all">All</button><button data-f="wrong">Incorrect</button><button data-f="un">Unanswered</button><a class="btn" href="#/exam">New exam</a></div><div id="rev"></div></div>`;
+ const rev=f=>{const list=items.map((x,n)=>({x,n,q:Q[x.id]})).filter(o=>f==='all'||(f==='un'?!answered(o.q,o.x.ans):answered(o.q,o.x.ans)&&!correct(o.q,o.x.ans)));
+  $('#rev').innerHTML=list.length?list.map(({x,n,q})=>`<h3>${n+1}. ${esc(prompt(q))}</h3>${answered(q,x.ans)?'':'<p class="note">Unanswered</p>'}${feedback(q,x.ans)}`).join(''):'<p>No questions in this group.</p>'};
+ $$('[data-f]').forEach(b=>b.onclick=()=>{$$('[data-f]').forEach(c=>c.classList.toggle('primary',c===b));rev(b.dataset.f)});rev('all')};
+
+// ----- flashcards -----
+let deck=null;
+V.cards=()=>{const cats=[...new Set(CARDS.map(c=>c.cat))];if(!deck)deck={cat:'all',mode:'all',list:CARDS.slice(),i:0,turn:false};
+ const build=()=>{deck.list=CARDS.filter(c=>(deck.cat==='all'||c.cat===deck.cat)&&(deck.mode==='all'||(deck.mode==='new'?!S.cards[c.id]:S.cards[c.id]===deck.mode)));deck.i=0;deck.turn=false};
+ const draw=()=>{const known=CARDS.filter(c=>S.cards[c.id]==='know').length,rv=CARDS.filter(c=>S.cards[c.id]==='review').length,c=deck.list[deck.i];
+  main().innerHTML=`<div class="card"><h1>Flashcards</h1><div class="row"><label>Category <select id="cc"><option value="all">All</option>${cats.map(x=>`<option ${deck.cat===x?'selected':''}>${x}</option>`).join('')}</select></label><label>Show <select id="cm">${[['all','All cards'],['new','Not yet marked'],['review','Review Again'],['know','I Know This']].map(o=>`<option value="${o[0]}" ${deck.mode===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label><button id="mix">Shuffle</button></div>
+  <p>${known} known · ${rv} to review · ${CARDS.length-known-rv} not marked</p><div class="bar"><i style="width:${pct(known,CARDS.length)}%"></i></div></div>
+  ${c?`<p class="row sp"><span>Card ${deck.i+1} of ${deck.list.length} · <span class="pill">${c.cat}</span></span><span class="small muted">${S.cards[c.id]==='know'?'✓ I Know This':S.cards[c.id]==='review'?'↻ Review Again':''}</span></p>
+  <button class="flip ${deck.turn?'turn':''}" id="flip" aria-label="Flip card"><div class="in"><div class="face front" aria-hidden="${deck.turn}"><span class="tag">Question / term</span><div>${c.f}</div><span class="small muted">Click to flip</span></div><div class="face back" aria-hidden="${!deck.turn}"><span class="tag">Answer</span><div>${c.b}</div></div></div></button>
+  <p class="row sp"><button id="cp">← Previous</button><span class="row"><button id="again">↻ Review Again</button><button class="primary" id="know">✓ I Know This</button></span><button id="cn">Next →</button></p><p class="small"><a href="#/lesson/${c.l}">Open related lesson</a></p>`:'<div class="card">No cards in this selection.</div>'}`;
+  $('#cc').onchange=e=>{deck.cat=e.target.value;build();draw()};$('#cm').onchange=e=>{deck.mode=e.target.value;build();draw()};$('#mix').onclick=()=>{deck.list=shuffle(deck.list);deck.i=0;deck.turn=false;draw()};
+  if(!c)return;const mv=d=>{deck.i=(deck.i+d+deck.list.length)%deck.list.length;deck.turn=false;draw()};
+  $('#flip').onclick=()=>{deck.turn=!deck.turn;$('#flip').classList.toggle('turn',deck.turn);$('.front').setAttribute('aria-hidden',deck.turn);$('.back').setAttribute('aria-hidden',!deck.turn)};
+  $('#cp').onclick=()=>mv(-1);$('#cn').onclick=()=>mv(1);const m=v=>{S.cards[c.id]=v;save();mv(1)};$('#know').onclick=()=>m('know');$('#again').onclick=()=>m('review')};draw()};
+
+// ----- mistakes -----
+V.mistakes=()=>{const ids=Object.keys(S.mistakes).filter(i=>Q[i]).sort((a,b)=>S.mistakes[b].date-S.mistakes[a].date);
+ main().innerHTML=`<div class="card"><h1>My Mistakes</h1><p class="muted">Incorrect answers from quizzes and exams are saved here. A question leaves the list when you answer it correctly in practice, or when you remove it.</p>${ids.length?`<button class="primary" id="prac">Practise all ${ids.length}</button>`:'<p>No saved mistakes.</p>'}</div>
+ ${ids.map(id=>{const q=Q[id],m=S.mistakes[id];return `<div class="card"><p><span class="pill">${CATS[q.c]}</span> <span class="small muted">Missed ${m.n} time${m.n>1?'s':''}</span></p><h3>${esc(prompt(q))}</h3><div><b>Your answer:</b> ${show(q,m.ans)}</div><div><b>Correct answer:</b> ${key(q)}</div><p><b>Explanation:</b> ${esc(q.e)}</p><p class="small"><b>Related lesson:</b> ${where(q)}</p><div class="row"><button data-p="${id}">Practise this question</button><button data-r="${id}">Remove</button></div></div>`}).join('')}`;
+ const go=l=>{session=null;startQuiz(shuffle(l.map(i=>Q[i])),{scope:'Mistakes practice',practice:true})};
+ if(ids.length)$('#prac').onclick=()=>go(ids);$$('[data-p]').forEach(b=>b.onclick=()=>go([b.dataset.p]));$$('[data-r]').forEach(b=>b.onclick=()=>{delete S.mistakes[b.dataset.r];save();V.mistakes();sidebar()})};
+
+// ----- search, bookmarks, maps, stats, review -----
+V.search=(term='')=>{try{term=decodeURIComponent(term)}catch(e){}
+ const words=term.toLowerCase().split(/\s+/).filter(Boolean);
+ const hits=words.length?INDEX.filter(x=>words.every(w=>x.text.toLowerCase().includes(w))):[];
+ const mk=t=>{const i=Math.max(0,t.toLowerCase().indexOf(words[0])-80),cut=(i?'…':'')+t.slice(i,i+260)+(t.length>i+260?'…':'');const re=new RegExp('('+words.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');return cut.split(re).map((p,k)=>k%2?`<mark>${esc(p)}</mark>`:esc(p)).join('')};
+ main().innerHTML=`<div class="card"><h1>Search</h1><form id="sf" class="row"><input id="sq" type="search" value="${esc(term)}" placeholder="Term, organism, process…" aria-label="Search all study material" style="flex:1"><button class="primary">Search</button></form><p aria-live="polite">${words.length?`${hits.length} result${hits.length===1?'':'s'} for “${esc(term)}”`:'Search lesson text, definitions, tables, diagrams and titles.'}</p></div>
+ ${hits.map(h=>`<a class="card" style="display:block;color:inherit;text-decoration:none" href="#/lesson/${h.l}${h.b===null?'':'/'+h.b}"><span class="pill">${L[h.l].sec} · Lesson ${lessonNo(h.l)}: ${L[h.l].title}</span><div>${mk(h.text)}</div></a>`).join('')}`;
+ $('#sf').onsubmit=e=>{e.preventDefault();location.hash='#/search/'+encodeURIComponent($('#sq').value.trim())}};
+V.bookmarks=()=>{const b=Object.entries(S.bookmarks).sort((a,b)=>b[1].date-a[1].date);
+ main().innerHTML=`<div class="card"><h1>Bookmarks</h1><p class="muted">Use the ribbon icon beside any piece of lesson information to save it.</p>${b.length?'':'<p>No bookmarks yet.</p>'}</div>${b.map(([k,m])=>{const x=INDEX.find(x=>x.l===m.l&&x.b===m.b);return `<div class="card"><span class="pill">Lesson ${lessonNo(m.l)}: ${L[m.l].title}</span><p>${esc(x?x.text.slice(0,300):'Saved item')}</p><div class="row"><a class="btn" href="#/lesson/${m.l}/${m.b}">Open</a><button data-k="${k}">Remove</button></div></div>`}).join('')}`;
+ $$('[data-k]').forEach(x=>x.onclick=()=>{delete S.bookmarks[x.dataset.k];save();V.bookmarks()})};
+V.maps=()=>{main().innerHTML=`<div class="card"><h1>Mind maps and diagrams</h1><p class="muted">Classification, processes, relationships, comparisons and cycles. The chapter contains no dated discoveries, so there is no historical timeline.</p></div>
+ <h2>Mind maps</h2>${Object.keys(MAPS).map(k=>`<figure data-map="${k}"></figure>`).join('')}<h2>Process and structure diagrams</h2>${LESSONS.flatMap(l=>(l.html.match(/<figure data-svg="[^"]+"><figcaption>.*?<\/figcaption><\/figure>/g)||[]).map(f=>f.replace('</figcaption>',` <a href="#/lesson/${l.id}">Open lesson</a></figcaption>`))).join('')}
+ <h2>Comparison tables</h2>${LESSONS.flatMap(l=>l.html.match(/<div class="tablewrap">.*?<\/table><\/div>/gs)||[]).join('')}`;figures(main())};
+V.stats=()=>{const m=S.time;
+ main().innerHTML=`<div class="card"><h1>Study statistics</h1><p>Active study time on this device: <b>${(m/3600|0)} h ${(m%3600/60|0)} min</b></p></div>
+ <div class="card"><div class="tablewrap"><table><caption>By lesson</caption><thead><tr><th>Lesson</th><th>Completed</th><th>Read</th><th>Question accuracy</th><th>Saved mistakes</th><th>Bookmarks</th></tr></thead><tbody>${LESSONS.map((l,i)=>{const s=S.qstats[l.id];return `<tr><th scope="row"><a href="#/lesson/${l.id}">${i+1}. ${l.title}</a></th><td>${S.done[l.id]?'Yes':'No'}</td><td>${S.read[l.id]||0}%</td><td>${s?`${pct(s.r,s.t)}% (${s.r}/${s.t})`:'—'}</td><td>${Object.keys(S.mistakes).filter(q=>Q[q]&&Q[q].l===l.id).length}</td><td>${Object.values(S.bookmarks).filter(b=>b.l===l.id).length}</td></tr>`}).join('')}</tbody></table></div></div>
+ <div class="card"><h2>Quiz history</h2>${S.quiz.length?`<div class="tablewrap"><table><thead><tr><th>Date</th><th>Scope</th><th>Score</th></tr></thead><tbody>${S.quiz.slice(-30).reverse().map(q=>`<tr><td>${new Date(q.date).toLocaleString('en')}</td><td>${esc(q.scope)}</td><td>${q.score}/${q.total} (${pct(q.score,q.total)}%)</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No quizzes yet.</p>'}</div>
+ <div class="card"><h2>Reset</h2><p>Delete all saved progress on this browser.</p><button id="reset">Reset all data</button></div>`;
+ $('#reset').onclick=()=>confirmBox('Reset all data?','Completed lessons, scores, mistakes, flashcards and bookmarks will be permanently deleted.','Delete everything',()=>{S=DEFAULTS();session=deck=null;save();prefs();render()})};
+V.review=()=>{main().innerHTML=`<div class="card"><h1>Source and review notes</h1><p>Obvious scanning errors were corrected without changing the meaning. Items that were unclear or questionable are listed here so you can check them.</p><div class="tablewrap"><table><thead><tr><th>Location</th><th>Issue in the source</th><th>How it is handled</th></tr></thead><tbody>${FLAGS.map(f=>`<tr><th scope="row">${f[0]}</th><td>${esc(f[1])}</td><td>${esc(f[2])}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="card"><h2>Original text file (unedited)</h2><details><summary>Show the complete original text</summary><pre id="raw"></pre></details></div>`;$('#raw').textContent=RAW_SOURCE};
+
+// ---------- shell ----------
+function sidebar(){const r=location.hash.slice(2).split('/');const a=(h,t,i,on)=>`<a href="#/${h}" class="${on?'on':''}">${i}<span>${t}</span></a>`;
+ const n=Object.keys(S.mistakes).length;
+ $('#side').innerHTML=[['home','Dashboard','home'],['quiz','Quizzes','quiz'],['exam','Exam simulation','exam'],['cards','Flashcards','cards'],['mistakes',`My Mistakes${n?` (${n})`:''}`,'mistake'],['maps','Mind maps & diagrams','map'],['bookmarks','Bookmarks','mark'],['stats','Study statistics','stats'],['review','Source & review notes','note']].map(x=>a(x[0],x[1],icon(x[2]),(r[0]||'home')===x[0])).join('')+
+ Object.entries(COURSE.sections).map(([s,t])=>`<div class="h">${s} ${t}</div>`+LESSONS.filter(l=>l.sec===s).map(l=>a('lesson/'+l.id,`${lessonNo(l.id)}. ${l.title}`,`<span class="tick">${S.done[l.id]?'✓':''}</span>`,r[0]==='lesson'&&r[1]===l.id)).join('')).join('')}
+function render(){if(cleanup){cleanup();cleanup=null}const d=$('#dlg');if(d.open)d.close();
+ let [r,a,b]=location.hash.slice(2).split('/');if(!V[r])r='home';
+ if(S.active&&Date.now()>=S.active.end)return submit(true);
+ if(S.active&&r!=='exam'){history.replaceState(null,'','#/exam');r='exam';a=b=undefined;toast('An exam is running. Submit it to open other pages.')}
+ document.body.classList.remove('menu');$('#menuBtn').setAttribute('aria-expanded',false);document.body.classList.toggle('inexam',!!S.active);
+ sidebar();scrollTo({top:0,behavior:'instant'});V[r](a,b===undefined||b===''?undefined:+b);
+ const h=$('h1',main());document.title=(h?h.textContent+' · ':'')+'Fungi Study Site'}
+function tick(){const E=S.active;if(!E)return;const left=(E.end-Date.now())/1000;if(left<=0)return submit(true);const t=$('#timer');if(t){t.textContent=clock(Math.ceil(left));t.classList.toggle('low',left<=60)}}
+function prefs(){const p=S.prefs;document.documentElement.dataset.theme=p.theme;document.body.classList.toggle('focus',p.focus);document.documentElement.style.setProperty('--fs',p.fs+'px');
+ $('#theme').innerHTML=icon(p.theme==='dark'?'sun':'moon')+`<span class="lbl">${p.theme==='dark'?'Light':'Dark'}</span>`;$('#focusBtn').setAttribute('aria-pressed',p.focus);$('#focusBtn').innerHTML=icon('focus')+`<span class="lbl">${p.focus?'Exit focus':'Focus'}</span>`}
+
+$('#menuBtn').innerHTML=icon('menu');$('#goSearch').innerHTML=icon('search');$('#toTop').innerHTML=icon('up')+' Top';
+$('#menuBtn').onclick=e=>{const o=document.body.classList.toggle('menu');e.currentTarget.setAttribute('aria-expanded',o)};
+$('#side').onclick=e=>{if(e.target.closest('a'))document.body.classList.remove('menu')};
+$('#main').addEventListener('click',()=>document.body.classList.remove('menu'));
+$('#theme').onclick=()=>{S.prefs.theme=S.prefs.theme==='dark'?'light':'dark';save();prefs()};
+$('#focusBtn').onclick=()=>{S.prefs.focus=!S.prefs.focus;document.body.classList.remove('menu');save();prefs()};
+$('#fontBtn').onclick=()=>{S.prefs.fs=S.prefs.fs>=20?15:S.prefs.fs+1;save();prefs();toast('Text size '+S.prefs.fs+'px')};
+$('#search').onsubmit=e=>{e.preventDefault();const h='#/search/'+encodeURIComponent($('#q').value.trim());if(location.hash===h)render();else location.hash=h};
+$('#toTop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+addEventListener('scroll',()=>$('#toTop').style.display=scrollY>400?'inline-flex':'none',{passive:true});
+let opened=[];addEventListener('beforeprint',()=>{opened=$$('details:not([open])');opened.forEach(d=>d.open=true);$$('img[loading]').forEach(i=>i.loading='eager')});addEventListener('afterprint',()=>opened.forEach(d=>d.open=false));
+addEventListener('hashchange',render);
+let secs=0;setInterval(()=>{tick();if(!document.hidden){S.time++;if(++secs%30===0)save()}},1000);
+addEventListener('pagehide',save);
+// keep two open tabs from overwriting each other's progress
+addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{S=Object.assign(DEFAULTS(),JSON.parse(e.newValue));session=null;prefs();render()}catch(_){}}});
+prefs();render();
+})();
+
+</script>
+</body>
+</html>
